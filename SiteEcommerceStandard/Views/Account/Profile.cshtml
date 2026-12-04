@@ -1,0 +1,96 @@
+﻿@model SiteEcommerceStandard.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = "Mon Profil";
+    var orders = ViewBag.Orders as List<SiteEcommerceStandard.Models.Order>;
+}
+
+<div class="row mt-4">
+    <div class="col-md-5 mb-4">
+        <div class="card shadow-sm border-0 p-4">
+            <h4 class="mb-3">Informations personnelles</h4>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+
+            <form asp-action="Profile" method="post">
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" readonly />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <div class="input-group">
+                        <select asp-for="CountryCode" class="form-select" style="max-width: 135px;">
+                            <option value="+216">🇹🇳 +216</option>
+                            <option value="+33">🇫🇷 +33</option>
+                            <option value="+213">🇩🇿 +213</option>
+                            <option value="+212">🇲🇦 +212</option>
+                            <option value="+218">🇱🇾 +218</option>
+                            <option value="+1">🇺🇸 +1</option>
+                        </select>
+                        <input asp-for="PhoneNumber" class="form-control" maxlength="12" minlength="8"
+                               pattern="\d{8,12}" inputmode="numeric" placeholder="20123456" />
+                    </div>
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="City" class="form-label"></label>
+                    <input asp-for="City" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 p-4">
+            <h4 class="mb-3">Historique de mes commandes</h4>
+            @if (orders == null || !orders.Any())
+            {
+                <p class="text-muted">Vous n'avez encore passé aucune commande.</p>
+            }
+            else
+            {
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>N° Commande</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in orders)
+                        {
+                            <tr>
+                                <td><strong>@order.OrderNumber</strong></td>
+                                <td>
+                                    <a asp-action="OrderDetails" asp-route-id="@order.Id" class="text-decoration-none fw-bold">
+                                        @order.OrderNumber
+                                    </a>
+                                </td>
+                                <td>@order.TotalAmount.ToString("0.00") TND</td>
+                                <td><span class="badge bg-success">@order.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

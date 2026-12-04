@@ -36,3 +36,49 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+:root {
+    --bm-primary: #2d6a4f; /* أخضر زيتوني */
+    --bm-primary-dark: #1b4332;
+    --bm-accent: #d4a373; /* لون دقلة نور / ترابي */
+    --bm-bg-light: #faf9f6;
+}
+
+body {
+    background-color: var(--bm-bg-light);
+}
+
+.navbar {
+    background-color: #ffffff !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--bm-primary) !important;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--bm-primary);
+    border-color: var(--bm-primary);
+}
+
+    .btn-primary:hover {
+        background-color: var(--bm-primary-dark);
+        border-color: var(--bm-primary-dark);
+    }
+
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card img {
+        height: 200px;
+        object-fit: cover;
+    }
