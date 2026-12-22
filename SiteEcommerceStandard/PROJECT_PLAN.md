@@ -86,12 +86,9 @@
   - Add product to cart, increment/decrement quantity (`+` / `-`), remove item, display line subtotals and total in TND.
   - Show live item count badge on the `Panier` navbar link.
 
-### ⏳ Phase 6 — Checkout & Order Confirmation (**Fadi Mrabti**)
-- `OrdersController` (`[Authorize]`):
-  - `Checkout` (GET/POST): Display cart summary + shipping form (`FullName`, `ShippingAddress`, `City`, `PostalCode`, `PhoneNumber`), pre-filled from the logged-in user's `ApplicationUser` profile if available.
-  - Generate unique order number in format `BM-2026-XXXXXX` (e.g. `BM-2026-000001`).
-  - Save `Order` and `OrderItems`, decrement `Product.Stock`, increment `Product.Popularity`, and clear `CartItems`.
-  - `Confirmation(int id)`: Display order confirmation with the generated `OrderNumber`.
+### ✅ Phase 6 — Checkout & Order Confirmation (**Fadi Mrabti**)
+- Created `ViewModels/CheckoutViewModel.cs`, `Controllers/OrdersController.cs` (`[Authorize]`, reads `BledMarketCartId` cookie, generates unique `BM-2026-XXXXXX` order number, updates `Product.Stock` and `Product.Popularity`, clears `CartItems`), and views `Views/Orders/Checkout.cshtml` & `Confirmation.cshtml`.
+- Converted existing Arabic code comments to French in `DbInitializer.cs`, `Program.cs`, `_Layout.cshtml`, and `site.css`.
 
 ### ⏳ Phase 7 — Order History & Admin Bonus (**Mohamed Aziz Khaldi** & **Adem Mahmoudi**)
 - **Mohamed Aziz:** Verify full order history list + order details modal/page in `Account/Profile`.
