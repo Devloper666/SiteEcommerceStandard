@@ -12,7 +12,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
-// 1. مدة الـ Login = 20 دقيقة خمول
+// 1. Expiration de la session de connexion après 20 minutes d'inactivité
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
@@ -26,7 +26,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
-// 2. مدة الـ Session (متاع الـ Panier) = 3 أيام
+// 2. Durée de la session (panier) = 3 jours
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromDays(3);

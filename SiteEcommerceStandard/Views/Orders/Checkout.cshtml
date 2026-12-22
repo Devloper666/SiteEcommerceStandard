@@ -1,0 +1,85 @@
+﻿@model SiteEcommerceStandard.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = "Validation de commande";
+}
+
+<h2 class="mt-4 mb-4">Validation de la commande</h2>
+
+<div class="row">
+    <!-- Formulaire d'informations de livraison -->
+    <div class="col-md-7 mb-4">
+        <div class="card shadow-sm border-0 p-4">
+            <h4 class="mb-3">Informations de livraison</h4>
+            <form asp-action="Checkout" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ShippingAddress" class="form-label"></label>
+                    <input asp-for="ShippingAddress" class="form-control" placeholder="Ex : Avenue Habib Bourguiba, Imm. X" />
+                    <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="City" class="form-label"></label>
+                        <input asp-for="City" class="form-control" placeholder="Ex : Gabès" />
+                        <span asp-validation-for="City" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PostalCode" class="form-label"></label>
+                        <input asp-for="PostalCode" class="form-control" placeholder="Ex : 6000" />
+                        <span asp-validation-for="PostalCode" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="Ex : +216 20123456" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Retour au panier
+                    </a>
+                    <button type="submit" class="btn btn-primary flex-grow-1">
+                        <i class="bi bi-check-circle"></i> Confirmer la commande (@Model.TotalAmount.ToString("0.00") TND)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Récapitulatif du panier -->
+    <div class="col-md-5 mb-4">
+        <div class="card shadow-sm border-0 p-4">
+            <h4 class="mb-3">Récapitulatif</h4>
+            <ul class="list-group list-group-flush mb-3">
+                @foreach (var item in Model.CartItems)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <div>
+                            <div class="fw-semibold">@(item.Product?.Name ?? "Produit")</div>
+                            <small class="text-muted">Quantité : @item.Quantity</small>
+                        </div>
+                        <span>@(((item.Product?.Price ?? 0) * item.Quantity).ToString("0.00")) TND</span>
+                    </li>
+                }
+            </ul>
+            <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-3">
+                <span>Total :</span>
+                <span class="text-success">@Model.TotalAmount.ToString("0.00") TND</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

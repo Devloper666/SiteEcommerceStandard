@@ -9,7 +9,7 @@ namespace SiteEcommerceStandard.Data
             using var serviceScope = applicationBuilder.ApplicationServices.CreateScope();
             var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-            // كان الـ Categories موجودين ديجا ما نعاودوش نزيدوهم
+            // Ne pas réinsérer les données si les catégories existent déjà
             if (context.Categories.Any())
                 return;
 

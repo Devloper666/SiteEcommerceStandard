@@ -37,9 +37,9 @@ body {
   text-align: start;
 }
 :root {
-    --bm-primary: #2d6a4f; /* أخضر زيتوني */
+    --bm-primary: #2d6a4f; /* Vert olive */
     --bm-primary-dark: #1b4332;
-    --bm-accent: #d4a373; /* لون دقلة نور / ترابي */
+    --bm-accent: #d4a373; /* Couleur Deglet Nour / terre */
     --bm-bg-light: #faf9f6;
 }
 
