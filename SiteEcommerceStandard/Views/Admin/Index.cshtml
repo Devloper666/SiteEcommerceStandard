@@ -1,0 +1,165 @@
+@model List<SiteEcommerceStandard.Models.Order>
+@{
+    ViewData["Title"] = "Administration";
+    var lowStockProducts = ViewBag.LowStockProducts as List<SiteEcommerceStandard.Models.Product> ?? new();
+    decimal totalRevenue = ViewBag.TotalRevenue != null ? (decimal)ViewBag.TotalRevenue : 0m;
+}
+
+<partial name="_AdminNav" />
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small">Produits</div>
+                    <div class="fs-3 fw-bold">@ViewBag.ProductCount</div>
+                </div>
+                <div class="rounded-circle bg-success bg-opacity-10 text-success p-3">
+                    <i class="bi bi-box-seam fs-4"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+                <a asp-action="Products" class="small text-decoration-none text-success">Gérer les produits &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small">Catégories</div>
+                    <div class="fs-3 fw-bold">@ViewBag.CategoryCount</div>
+                </div>
+                <div class="rounded-circle bg-primary bg-opacity-10 text-primary p-3">
+                    <i class="bi bi-tags fs-4"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+                <a asp-action="Categories" class="small text-decoration-none">Gérer les catégories &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small">Commandes</div>
+                    <div class="fs-3 fw-bold">@ViewBag.OrderCount</div>
+                </div>
+                <div class="rounded-circle bg-warning bg-opacity-10 text-warning p-3">
+                    <i class="bi bi-receipt fs-4"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+                <a asp-action="Orders" class="small text-decoration-none text-warning">Voir les commandes &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small">Chiffre d'affaires</div>
+                    <div class="fs-4 fw-bold text-success">@totalRevenue.ToString("0.00") TND</div>
+                </div>
+                <div class="rounded-circle bg-info bg-opacity-10 text-info p-3">
+                    <i class="bi bi-cash-coin fs-4"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+                <span class="small text-muted">Total des commandes</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3">
+                <h5 class="mb-0 fw-semibold">Dernières commandes</h5>
+                <a asp-action="Orders" class="btn btn-sm btn-outline-success">Tout voir</a>
+            </div>
+            <div class="card-body pt-2">
+                @if (!Model.Any())
+                {
+                    <p class="text-muted mb-0">Aucune commande enregistrée pour le moment.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>N° Commande</th>
+                                    <th>Client</th>
+                                    <th>Date</th>
+                                    <th class="text-end">Total</th>
+                                    <th>Statut</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var order in Model)
+                                {
+                                    <tr>
+                                        <td class="fw-semibold">@order.OrderNumber</td>
+                                        <td>@order.FullName</td>
+                                        <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td class="text-end text-nowrap">@order.TotalAmount.ToString("0.00") TND</td>
+                                        <td><span class="badge bg-success">@order.Status</span></td>
+                                        <td class="text-end">
+                                            <a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-sm btn-outline-secondary">
+                                                Détails
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="mb-0 fw-semibold">Stock faible (&le; 5)</h5>
+            </div>
+            <div class="card-body pt-2">
+                @if (!lowStockProducts.Any())
+                {
+                    <p class="text-success mb-0"><i class="bi bi-check-circle me-1"></i>Tous les produits ont un stock suffisant.</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var product in lowStockProducts)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <div class="fw-semibold">@product.Name</div>
+                                    <small class="text-muted">@product.Category?.Name</small>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge @(product.Stock == 0 ? "bg-danger" : "bg-warning text-dark")">
+                                        @product.Stock
+                                    </span>
+                                    <a asp-action="EditProduct" asp-route-id="@product.Id" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

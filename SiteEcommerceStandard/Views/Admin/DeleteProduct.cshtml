@@ -1,0 +1,38 @@
+@model SiteEcommerceStandard.Models.Product
+@{
+    ViewData["Title"] = "Supprimer le produit";
+}
+
+<partial name="_AdminNav" />
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-danger bg-opacity-10 text-danger border-0 py-3">
+        <h5 class="mb-0 fw-semibold">
+            <i class="bi bi-exclamation-triangle me-2"></i>Confirmer la suppression du produit
+        </h5>
+    </div>
+    <div class="card-body">
+        <p>Êtes-vous sûr de vouloir supprimer définitivement ce produit ?</p>
+
+        <div class="d-flex align-items-center gap-3 p-3 bg-light rounded mb-4">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name"
+                     class="rounded border" style="width: 72px; height: 72px; object-fit: cover;" />
+            }
+            <div>
+                <h6 class="fw-bold mb-1">@Model.Name</h6>
+                <div class="small text-muted">
+                    Catégorie : @(Model.Category?.Name ?? "—") &bull; Région : @Model.Region &bull; Prix : @Model.Price.ToString("0.00") TND &bull; Stock : @Model.Stock
+                </div>
+            </div>
+        </div>
+
+        <form asp-action="DeleteProduct" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>Supprimer définitivement
+            </button>
+            <a asp-action="Products" class="btn btn-outline-secondary">Annuler</a>
+        </form>
+    </div>
+</div>

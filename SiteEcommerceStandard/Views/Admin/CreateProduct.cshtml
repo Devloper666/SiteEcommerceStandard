@@ -1,0 +1,89 @@
+@model SiteEcommerceStandard.Models.Product
+@{
+    ViewData["Title"] = "Ajouter un produit";
+    var existingImages = ViewBag.ExistingImages as List<string> ?? new();
+}
+
+<partial name="_AdminNav" />
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-0 py-3">
+        <h5 class="mb-0 fw-semibold">Nouveau produit</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="CreateProduct" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Name" class="form-label">Nom du produit</label>
+                    <input asp-for="Name" class="form-control" placeholder="Ex : Huile d'Olive Bio (1L)" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CategoryId" class="form-label">Catégorie</label>
+                    <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                        <option value="">-- Choisir une catégorie --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3"
+                          placeholder="Décrivez l'origine et les qualités du produit..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Price" class="form-label">Prix (TND)</label>
+                    <input asp-for="Price" class="form-control" type="number" step="0.01" min="0.01"
+                           value="@(Model.Price > 0 ? Model.Price.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "")" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Stock" class="form-label">Stock</label>
+                    <input asp-for="Stock" class="form-control" type="number" min="0" />
+                    <span asp-validation-for="Stock" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Region" class="form-label">Région</label>
+                    <input asp-for="Region" class="form-control" placeholder="Ex : Gabès, Sfax, Tozeur..." />
+                    <span asp-validation-for="Region" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ImageUrl" class="form-label">URL / Chemin de l'image</label>
+                    <input asp-for="ImageUrl" class="form-control" list="existingImagesList" placeholder="/images/huile-olive.jpg" />
+                    <datalist id="existingImagesList">
+                        @foreach (var img in existingImages)
+                        {
+                            <option value="@img"></option>
+                        }
+                    </datalist>
+                    <small class="text-muted">Choisissez une image existante ou saisissez un chemin/URL.</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="imageFile" class="form-label">Ou téléverser une nouvelle image</label>
+                    <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif" />
+                    <small class="text-muted">Optionnel — remplace le chemin ci-contre si renseigné.</small>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle me-1"></i>Enregistrer
+                </button>
+                <a asp-action="Products" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
