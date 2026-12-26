@@ -77,14 +77,11 @@
   - `Details(int id)`: Full product details (image, description, region, price in TND, stock availability, "Ajouter au panier" button).
 - `HomeController` / `Views/Home/Index.cshtml`: Welcome banner + featured/popular Bled Market products.
 
-### ⏳ Phase 5 — Shopping Cart (**Adem Mahmoudi**)
-- **3-Day Cart Persistence Rule (Important!):**
-  - Configure `AddSession` in `Program.cs` with `IdleTimeout = TimeSpan.FromDays(3)` and `Cookie.MaxAge = TimeSpan.FromDays(3)`.
-  - Store `CartId` in a persistent 3-day cookie (`Expires = DateTimeOffset.UtcNow.AddDays(3)`) so the cart survives browser restarts and 20-minute login timeouts.
-  - Add `DateTime UpdatedAt { get; set; } = DateTime.Now;` to `CartItem.cs` (+ new migration `AddCartItemUpdatedAt`) and automatically remove expired `CartItem` rows older than 3 days from SQL Server.
-- `CartController` & `Views/Cart/Index.cshtml`:
-  - Add product to cart, increment/decrement quantity (`+` / `-`), remove item, display line subtotals and total in TND.
-  - Show live item count badge on the `Panier` navbar link.
+### ✅ Phase 5 — Shopping Cart (**Adem Mahmoudi**)
+- Added `UpdatedAt` property to `Models/CartItem.cs` with EF Core migration `20261225214849_AddCartItemUpdatedAt`.
+- Removed duplicate `builder.Services.AddSession();` in `Program.cs` (3-day session preserved independently from 20-min login timeout).
+- Created `Controllers/CartController.cs` (uses persistent 3-day `BledMarketCartId` cookie, automatic cleanup of expired rows older than 3 days, `Index`, `Add`, `UpdateQuantity`, `Remove`, `Clear`).
+- Created `Views/Cart/Index.cshtml`, `ViewComponents/CartBadgeViewComponent.cs`, and `Views/Shared/Components/CartBadge/Default.cshtml` integrated into `_Layout.cshtml`.
 
 ### ✅ Phase 6 — Checkout & Order Confirmation (**Fadi Mrabti**)
 - Created `ViewModels/CheckoutViewModel.cs`, `Controllers/OrdersController.cs` (`[Authorize]`, reads `BledMarketCartId` cookie, generates unique `BM-2026-XXXXXX` order number, updates `Product.Stock` and `Product.Popularity`, clears `CartItems`), and views `Views/Orders/Checkout.cshtml` & `Confirmation.cshtml`.
@@ -92,7 +89,7 @@
 
 ### ⏳ Phase 7 — Order History & Admin Bonus (**Mohamed Aziz Khaldi** & **Adem Mahmoudi**)
 - **Mohamed Aziz:** Verify full order history list + order details modal/page in `Account/Profile`.
-- **Adem (Bonus):** Simple Admin section (`AdminController` / `[Authorize(Roles = "Admin")]` or admin account seed) to Add/Edit/Delete `Products` & `Categories` and view all `Orders`.
+- **Adem (Bonus — ✅ Completed):** Created `Controllers/AdminController.cs` (`[Authorize]`) and `Views/Admin/` (`Index`, `_AdminNav`, CRUD for `Products` & `Categories`, `Orders` & `OrderDetails`), linked from `_Layout.cshtml`.
 
 ### ⏳ Phase 8 — Final Testing & Deliverables (**All Team**)
 - End-to-end testing in Google Chrome + SQL Server verification in SSMS 22.
