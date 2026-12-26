@@ -1,0 +1,54 @@
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mt-4 mb-3">
+    <div>
+        <h2 class="fw-bold mb-1" style="color: var(--bm-primary-dark);">
+            <i class="bi bi-speedometer2 me-2"></i>Administration Bled Market
+        </h2>
+        <p class="text-muted mb-0">Gestion des produits, catégories et commandes</p>
+    </div>
+</div>
+
+<ul class="nav nav-pills bg-white p-2 rounded shadow-sm border mb-4 gap-2">
+    <li class="nav-item">
+        <a class="nav-link @(currentAction == "Index" ? "active bg-success" : "text-dark")"
+           asp-controller="Admin" asp-action="Index">
+            <i class="bi bi-grid-1x2 me-1"></i>Tableau de bord
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(currentAction.Contains("Product") ? "active bg-success" : "text-dark")"
+           asp-controller="Admin" asp-action="Products">
+            <i class="bi bi-box-seam me-1"></i>Produits
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(currentAction.Contains("Categor") ? "active bg-success" : "text-dark")"
+           asp-controller="Admin" asp-action="Categories">
+            <i class="bi bi-tags me-1"></i>Catégories
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(currentAction.Contains("Order") ? "active bg-success" : "text-dark")"
+           asp-controller="Admin" asp-action="Orders">
+            <i class="bi bi-receipt me-1"></i>Commandes
+        </a>
+    </li>
+</ul>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-1"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-circle me-1"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+}

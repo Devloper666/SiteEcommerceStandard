@@ -1,0 +1,183 @@
+@model List<SiteEcommerceStandard.Models.CartItem>
+@{
+    ViewData["Title"] = "Mon Panier";
+    decimal total = ViewBag.Total != null ? (decimal)ViewBag.Total : 0m;
+    int totalQuantity = ViewBag.TotalQuantity != null ? (int)ViewBag.TotalQuantity : 0;
+}
+
+<div class="mt-4 mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1" style="color: var(--bm-primary-dark);">
+                <i class="bi bi-cart3 me-2"></i>Mon Panier
+            </h2>
+            <p class="text-muted mb-0">
+                <i class="bi bi-clock-history me-1"></i>Votre panier est sauvegardé automatiquement pendant <strong>3 jours</strong>.
+            </p>
+        </div>
+        @if (Model.Any())
+        {
+            <form asp-controller="Cart" asp-action="Clear" method="post" class="mt-2 mt-sm-0">
+                <button type="submit" class="btn btn-outline-danger btn-sm"
+                        onclick="return confirm('Voulez-vous vraiment vider votre panier ?');">
+                    <i class="bi bi-trash3 me-1"></i>Vider le panier
+                </button>
+            </form>
+        }
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-1"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    }
+    @if (TempData["WarningMessage"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-1"></i>@TempData["WarningMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-x-circle me-1"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card shadow-sm border-0 text-center py-5 px-4">
+            <div class="card-body">
+                <i class="bi bi-cart-x display-1 text-muted mb-3 d-block"></i>
+                <h4 class="fw-semibold mb-2">Votre panier est vide</h4>
+                <p class="text-muted mb-4">
+                    Découvrez nos produits authentiques du terroir tunisien : huile d'olive, dattes Deglet Nour, harissa, miel et artisanat.
+                </p>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                    <i class="bi bi-grid me-2"></i>Découvrir le catalogue
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 90px;">Image</th>
+                            <th>Produit</th>
+                            <th class="text-end">Prix unitaire</th>
+                            <th class="text-center" style="width: 170px;">Quantité</th>
+                            <th class="text-end">Sous-total</th>
+                            <th class="text-center" style="width: 110px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var product = item.Product;
+                            var unitPrice = product?.Price ?? 0m;
+                            var subtotal = unitPrice * item.Quantity;
+                            var stock = product?.Stock ?? 0;
+
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(product?.ImageUrl))
+                                    {
+                                        <img src="@product.ImageUrl" alt="@product.Name"
+                                             class="rounded border" style="width: 68px; height: 68px; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="rounded border bg-light d-flex align-items-center justify-content-center text-muted"
+                                             style="width: 68px; height: 68px;">
+                                            <i class="bi bi-image fs-4"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">@(product?.Name ?? "Produit indisponible")</div>
+                                    <div class="small text-muted">
+                                        @if (!string.IsNullOrWhiteSpace(product?.Region))
+                                        {
+                                            <span class="me-2"><i class="bi bi-geo-alt"></i> @product.Region</span>
+                                        }
+                                        @if (product?.Category != null)
+                                        {
+                                            <span class="badge bg-light text-dark border">@product.Category.Name</span>
+                                        }
+                                    </div>
+                                    <small class="text-muted">Stock disponible : @stock</small>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    @unitPrice.ToString("0.00") TND
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-inline-flex align-items-center gap-2">
+                                        <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <input type="hidden" name="change" value="-1" />
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm px-2" title="Diminuer la quantité">
+                                                <i class="bi bi-dash"></i>
+                                            </button>
+                                        </form>
+
+                                        <span class="fw-bold px-2">@item.Quantity</span>
+
+                                        <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <input type="hidden" name="change" value="1" />
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm px-2"
+                                                    title="Augmenter la quantité"
+                                                    disabled="@(item.Quantity >= stock)">
+                                                <i class="bi bi-plus"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                                <td class="text-end fw-semibold text-nowrap">
+                                    @subtotal.ToString("0.00") TND
+                                </td>
+                                <td class="text-center">
+                                    <form asp-controller="Cart" asp-action="Remove" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Supprimer l'article">
+                                            <i class="bi bi-trash"></i> Supprimer
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Continuer mes achats
+                    </a>
+                </div>
+                <div class="text-md-end">
+                    <div class="text-muted small mb-1">
+                        Total du panier (@totalQuantity article@(totalQuantity > 1 ? "s" : ""))
+                    </div>
+                    <div class="fs-3 fw-bold text-success mb-3">
+                        @total.ToString("0.00") TND
+                    </div>
+                    <a asp-controller="Orders" asp-action="Checkout" class="btn btn-success btn-lg px-4">
+                        <i class="bi bi-bag-check me-2"></i>Passer la commande
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

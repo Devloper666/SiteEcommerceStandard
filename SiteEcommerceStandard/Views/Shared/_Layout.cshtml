@@ -33,13 +33,18 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Cart" asp-action="Index">
-                                <i class="bi bi-cart3"></i> Panier
+                                <i class="bi bi-cart3"></i> Panier @await Component.InvokeAsync("CartBadge")
                             </a>
                         </li>
                     </ul>
 
                     <!-- Menu compte (à droite) -->
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto align-items-sm-center">
+                        <li class="nav-item">
+                            <a class="nav-link text-muted small" asp-controller="Admin" asp-action="Index" title="Interface d'administration">
+                                <i class="bi bi-gear"></i> Administration
+                            </a>
+                        </li>
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">

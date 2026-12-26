@@ -14,5 +14,7 @@ namespace SiteEcommerceStandard.Models
 
         [Range(1, 100)]
         public int Quantity { get; set; }
+
+        public DateTime UpdatedAt { get; set; } = DateTime.Now;
     }
 }
