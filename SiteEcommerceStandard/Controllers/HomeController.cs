@@ -1,14 +1,29 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using SiteEcommerceStandard.Data;
 using SiteEcommerceStandard.Models;
 
 namespace SiteEcommerceStandard.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly ApplicationDbContext _context;
+
+    public HomeController(ApplicationDbContext context)
     {
-        return View();
+        _context = context;
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        var featured = await _context.Products
+            .Include(p => p.Category)
+            .OrderByDescending(p => p.Popularity)
+            .Take(3)
+            .ToListAsync();
+
+        return View(featured);
     }
 
     public IActionResult Privacy()

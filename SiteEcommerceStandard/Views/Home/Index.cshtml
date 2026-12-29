@@ -1,8 +1,20 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model List<SiteEcommerceStandard.Models.Product>
+@{
+    ViewData["Title"] = "Accueil";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="p-5 mb-4 rounded-3 text-center text-white" style="background-color: var(--bm-primary);">
+    <h1 class="display-5 fw-bold">Bienvenue chez Bled Market</h1>
+    <p class="fs-5">Les produits du terroir tunisien, de nos régions à votre table.</p>
+    <a asp-controller="Products" asp-action="Index" class="btn btn-light btn-lg">Découvrir le catalogue</a>
+</div>
+
+<h2 class="mb-3">Produits vedettes</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var product in Model)
+    {
+        <div class="col">
+            <partial name="_ProductCard" model="product" />
+        </div>
+    }
 </div>

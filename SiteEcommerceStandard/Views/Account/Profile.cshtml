@@ -53,6 +53,9 @@
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Enregistrer</button>
             </form>
+            <a asp-action="ChangePassword" class="btn btn-outline-secondary w-100 mt-2">
+                <i class="bi bi-key"></i> Changer le mot de passe
+            </a>
         </div>
     </div>
 
@@ -78,12 +81,12 @@
                         @foreach (var order in orders)
                         {
                             <tr>
-                                <td><strong>@order.OrderNumber</strong></td>
                                 <td>
                                     <a asp-action="OrderDetails" asp-route-id="@order.Id" class="text-decoration-none fw-bold">
                                         @order.OrderNumber
                                     </a>
                                 </td>
+                                <td>@order.OrderDate.ToString("dd/MM/yyyy")</td>
                                 <td>@order.TotalAmount.ToString("0.00") TND</td>
                                 <td><span class="badge bg-success">@order.Status</span></td>
                             </tr>

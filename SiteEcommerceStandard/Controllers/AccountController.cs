@@ -159,6 +159,39 @@ namespace SiteEcommerceStandard.Controllers
 
             return View(model);
         }
+        // GET: /Account/ChangePassword
+        [Authorize]
+        [HttpGet]
+        public IActionResult ChangePassword() => View();
+
+        // POST: /Account/ChangePassword
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return RedirectToAction("Login");
+
+            var result = await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                    ModelState.AddModelError(string.Empty,
+                        error.Code == "PasswordMismatch" ? "Mot de passe actuel incorrect." : error.Description);
+
+                return View(model);
+            }
+
+            // Garde l'utilisateur connecté après le changement
+            await _signInManager.RefreshSignInAsync(user);
+            TempData["SuccessMessage"] = "Mot de passe modifié avec succès !";
+            return RedirectToAction("Profile");
+        }
+
         // GET: /Account/OrderDetails/5
         [Authorize]
         [HttpGet]
