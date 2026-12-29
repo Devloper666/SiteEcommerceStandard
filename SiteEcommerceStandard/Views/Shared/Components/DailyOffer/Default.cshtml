@@ -1,0 +1,26 @@
+@model SiteEcommerceStandard.Models.Product
+
+<aside class="offer" data-ends="@DailyOffer.EndsAt.ToString("o")">
+    <button type="button" class="offer-tab" aria-expanded="false">🚐 Offre du jour -@DailyOffer.DiscountPercent%</button>
+    <div class="offer-card">
+        <button type="button" class="offer-close" aria-label="Fermer l'offre">✕</button>
+        <div class="offer-title">Offre du jour</div>
+        <div class="offer-scene">
+            <div class="offer-bubble"><span lang="ar" dir="rtl">تونس بلاصة!</span> Tounis blasa!</div>
+            <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id" class="offer-product">
+                <img src="@Url.Content(Model.ImageUrl ?? "")" alt="@Model.Name" />
+                <span class="offer-burst">-@DailyOffer.DiscountPercent%</span>
+            </a>
+            <img class="offer-louage" src="~/images/theme/louage.png" alt="Louage" />
+            <div class="offer-road"></div>
+        </div>
+        <div class="offer-name">@Model.Name</div>
+        <div class="offer-price"><del>@Model.Price.ToString("0.00")</del> <strong>@DailyOffer.Discounted(Model.Price).ToString("0.00") TND</strong></div>
+        <div class="offer-leaving">Le louage part dans <output class="offer-clock">--:--:--</output></div>
+        <form asp-controller="Cart" asp-action="Add" method="post">
+            <input type="hidden" name="productId" value="@Model.Id" />
+            <input type="hidden" name="quantity" value="1" />
+            <button type="submit" class="btn btn-primary w-100" data-progress><i class="bi bi-cart-plus"></i> Monter à bord</button>
+        </form>
+    </div>
+</aside>

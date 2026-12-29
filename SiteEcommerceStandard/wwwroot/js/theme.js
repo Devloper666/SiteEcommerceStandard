@@ -25,6 +25,7 @@
     const current = () => box.querySelector('input:checked + label') ||
       items.find(a => a.pathname && a.pathname.split('/')[1] === location.pathname.split('/')[1]);
     const move = el => {
+      items.forEach(i => i.classList.toggle('under-pill', i === el));
       pill.style.opacity = el ? 1 : 0; if (!el) return;
       const a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
       pill.style.width = a.width + 'px'; pill.style.height = a.height + 'px';
@@ -85,7 +86,7 @@
   all('.tilt').forEach(el => {
     const reset = () => { el.classList.remove('tilting'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); };
     el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), max = e.buttons ? 16 : 6;
+      const r = el.getBoundingClientRect(), max = e.buttons ? 5 : 2;
       el.classList.add('tilting');
       el.style.setProperty('--ry', clamp(((e.clientX - r.left) / r.width - .5) * 2 * max, max) + 'deg');
       el.style.setProperty('--rx', clamp(-((e.clientY - r.top) / r.height - .5) * 2 * max, max) + 'deg');
@@ -101,4 +102,80 @@
     s.addEventListener('pointermove', e => { if (from) s.style.translate = `${band(e.clientX - from[0])}px ${band(e.clientY - from[1])}px`; });
     ['pointerup', 'pointercancel'].forEach(n => s.addEventListener(n, () => { from = null; s.classList.remove('pulling'); s.style.translate = ''; }));
   });
+})();
+
+// Couleur du rebond : noir en haut, rouge tapis en bas
+(() => {
+  const root = document.documentElement;
+  const update = () => root.classList.toggle('at-bottom', scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2);
+  addEventListener('scroll', update, { passive: true });
+})();
+
+// Retour de saisie sur les mots de passe
+(() => {
+  const form = document.querySelector('form:has(input[type=password])');
+  if (!form) return;
+  const fields = [...form.querySelectorAll('input[type=password]')];
+  const under = input => input.closest('.input-group') || input;
+  const addBox = (input, html) => {
+    const box = Object.assign(document.createElement('div'), { className: 'pw-feedback', innerHTML: html });
+    box.setAttribute('aria-live', 'polite');
+    under(input).after(box);
+    return box;
+  };
+
+  // Avertissement Verr. Maj sur tous les champs
+  fields.forEach(input => {
+    const caps = addBox(input, '');
+    const check = e => {
+      if (!e.getModifierState) return;
+      caps.innerHTML = e.getModifierState('CapsLock') ? '<div class="pw-note bad">⇪ Verr. Maj est activé</div>' : '';
+    };
+    input.addEventListener('keydown', check);
+    input.addEventListener('keyup', check);
+    input.addEventListener('blur', () => caps.innerHTML = '');
+  });
+
+  // Force et règles (mêmes règles qu'ASP.NET Identity)
+  const fresh = form.querySelector('#Password:not(#loginPassword), #registerPassword, #NewPassword');
+  const confirm = form.querySelector('#registerConfirmPassword, #ConfirmPassword, #ConfirmNewPassword');
+  if (!fresh) return;
+  const rules = [['6 caractères', v => v.length >= 6], ['Majuscule', v => /[A-Z]/.test(v)], ['Minuscule', v => /[a-z]/.test(v)],
+                 ['Chiffre', v => /[0-9]/.test(v)], ['Symbole', v => /[^a-zA-Z0-9]/.test(v)]];
+  const box = addBox(fresh, '<div class="pw-meter"><i></i></div><ul class="pw-rules">' + rules.map(r => `<li>${r[0]}</li>`).join('') + '</ul>');
+  const bar = box.querySelector('i'), items = box.querySelectorAll('li');
+  const match = confirm && addBox(confirm, '<div class="pw-note"></div>').firstChild;
+
+  const update = () => {
+    let score = 0;
+    rules.forEach(([, test], i) => { const ok = test(fresh.value); items[i].classList.toggle('ok', ok); score += ok; });
+    bar.style.width = score * 20 + '%';
+    bar.style.backgroundColor = score < 3 ? '#c92a20' : score < 5 ? '#e0a526' : '#3d7a35';
+    if (!match) return;
+    const same = fresh.value === confirm.value;
+    match.textContent = !confirm.value ? '' : same ? '✓ Les mots de passe correspondent' : '✗ Les mots de passe ne correspondent pas';
+    match.className = 'pw-note ' + (same ? 'ok' : 'bad');
+  };
+  fresh.addEventListener('input', update);
+  if (confirm) confirm.addEventListener('input', update);
+})();
+
+// Offre du jour : ouverture et compte à rebours
+(() => {
+  const offer = document.querySelector('.offer');
+  if (!offer) return;
+  const tab = offer.querySelector('.offer-tab'), clock = offer.querySelector('.offer-clock');
+  const show = open => { offer.classList.toggle('open', open); tab.setAttribute('aria-expanded', open); };
+  tab.addEventListener('click', () => { sessionStorage.removeItem('offerClosed'); show(true); });
+  offer.querySelector('.offer-close').addEventListener('click', () => { sessionStorage.setItem('offerClosed', '1'); show(false); });
+  show(innerWidth >= 992 && !sessionStorage.getItem('offerClosed'));
+
+  const ends = new Date(offer.dataset.ends).getTime();
+  const tick = () => {
+    const s = Math.max(0, Math.floor((ends - Date.now()) / 1000));
+    clock.textContent = [s / 3600, s / 60 % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
+    if (s === 0) { clearInterval(timer); setTimeout(() => location.reload(), 1500); }
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
 })();

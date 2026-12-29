@@ -68,7 +68,7 @@
                             <div class="fw-semibold">@(item.Product?.Name ?? "Produit")</div>
                             <small class="text-muted">Quantité : @item.Quantity</small>
                         </div>
-                        <span>@(((item.Product?.Price ?? 0) * item.Quantity).ToString("0.00")) TND</span>
+                        <span>@((SiteEcommerceStandard.Data.DailyOfferQueries.PriceToday(item.Product, (int?)ViewBag.OfferId) * item.Quantity).ToString("0.00")) TND</span>
                     </li>
                 }
             </ul>

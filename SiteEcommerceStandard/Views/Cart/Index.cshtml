@@ -81,7 +81,7 @@
                         @foreach (var item in Model)
                         {
                             var product = item.Product;
-                            var unitPrice = product?.Price ?? 0m;
+                            var unitPrice = SiteEcommerceStandard.Data.DailyOfferQueries.PriceToday(product, (int?)ViewBag.OfferId);
                             var subtotal = unitPrice * item.Quantity;
                             var stock = product?.Stock ?? 0;
 
@@ -116,6 +116,10 @@
                                 </td>
                                 <td class="text-end text-nowrap">
                                     @unitPrice.ToString("0.00") TND
+                                    @if (product != null && unitPrice < product.Price)
+                                    {
+                                        <div class="small"><del class="text-muted">@product.Price.ToString("0.00")</del> <span class="badge bg-danger">Offre du jour</span></div>
+                                    }
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex align-items-center gap-2">

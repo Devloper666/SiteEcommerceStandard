@@ -74,6 +74,11 @@
         </main>
     </div>
 
+@if ((string?)ViewContext.RouteData.Values["controller"] is "Home" or "Products")
+{
+    @await Component.InvokeAsync("DailyOffer")
+}
+
 <footer class="border-top footer text-muted">
     <div class="container">
         &copy; 2026 - Bled Market — Produits du terroir tunisien (ISIMG LSIM3)
