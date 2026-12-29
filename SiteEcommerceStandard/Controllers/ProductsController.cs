@@ -19,7 +19,7 @@ namespace SiteEcommerceStandard.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(
             string? search, int? categoryId, string? region,
-            decimal? minPrice, decimal? maxPrice, string? sortOrder, int page = 1)
+            decimal? minPrice, decimal? maxPrice, string? sortOrder, bool inStock = false, int page = 1)
         {
             var query = _context.Products.Include(p => p.Category).AsQueryable();
 
@@ -40,6 +40,9 @@ namespace SiteEcommerceStandard.Controllers
 
             if (maxPrice.HasValue)
                 query = query.Where(p => p.Price <= maxPrice);
+
+            if (inStock)
+                query = query.Where(p => p.Stock > 0);
 
             query = sortOrder switch
             {
@@ -63,6 +66,7 @@ namespace SiteEcommerceStandard.Controllers
                 MinPrice = minPrice,
                 MaxPrice = maxPrice,
                 SortOrder = sortOrder ?? "popularity",
+                InStock = inStock,
                 Page = page,
                 TotalPages = totalPages,
                 TotalItems = totalItems

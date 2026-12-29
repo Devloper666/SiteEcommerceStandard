@@ -18,9 +18,8 @@
         @if (Model.Any())
         {
             <form asp-controller="Cart" asp-action="Clear" method="post" class="mt-2 mt-sm-0">
-                <button type="submit" class="btn btn-outline-danger btn-sm"
-                        onclick="return confirm('Voulez-vous vraiment vider votre panier ?');">
-                    <i class="bi bi-trash3 me-1"></i>Vider le panier
+                <button type="submit" class="btn btn-outline-danger btn-sm" data-hold>
+                    <i class="bi bi-trash3 me-1"></i>Maintenir pour vider
                 </button>
             </form>
         }
@@ -147,7 +146,7 @@
                                 <td class="text-center">
                                     <form asp-controller="Cart" asp-action="Remove" method="post" class="d-inline">
                                         <input type="hidden" name="id" value="@item.Id" />
-                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Supprimer l'article">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" data-hold>
                                             <i class="bi bi-trash"></i> Supprimer
                                         </button>
                                     </form>

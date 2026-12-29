@@ -16,6 +16,8 @@ namespace SiteEcommerceStandard.ViewModels
         public decimal? MaxPrice { get; set; }
         public string SortOrder { get; set; } = "popularity";
 
+        public bool InStock { get; set; }
+
         // Pagination
         public int Page { get; set; } = 1;
         public int TotalPages { get; set; }

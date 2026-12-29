@@ -1,0 +1,99 @@
+/* Thème "Tapis & Harissa" — supprimer ce fichier et theme.js pour revenir à l'ancien design */
+:root{--ink:#161413;--cream:#fbf5e9;--harissa:#c92a20;--harissa-dark:#97190f;--sidi:#1673c2;--saffron:#f6c915;--olive:#3d7a35;
+      --bm-primary:var(--harissa);--bm-primary-dark:var(--harissa-dark);--spring:cubic-bezier(.34,1.56,.64,1)}
+body{background:#8e1f1b url(../images/theme/carpet.svg) fixed;background-size:420px;color:var(--ink);margin:0;min-height:100vh;display:flex;flex-direction:column}
+body>.container{flex:1}
+main{background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:1.5rem!important;box-shadow:8px 8px 0 rgba(22,20,19,.55);margin-bottom:1.5rem}
+h1,h2,h3{font-weight:900;letter-spacing:-.01em}
+.text-success{color:var(--olive)!important}
+
+/* Barre de navigation */
+.navbar{background:var(--ink)!important;border-bottom:4px solid var(--saffron)!important;position:relative;z-index:30}
+.navbar .navbar-brand{color:var(--cream)!important;display:flex;align-items:center;gap:.4rem}
+.navbar-brand img{width:30px;height:34px}
+.navbar .nav-link,.navbar .nav-link.text-dark{color:var(--cream)!important;position:relative;z-index:1}
+.navbar-toggler{background:var(--cream)}
+.footer{position:static!important;background:var(--ink);color:var(--cream)!important;border-top:4px solid var(--saffron)!important;line-height:1.5!important;padding:1rem 0;white-space:normal!important}
+
+/* Cartes, boutons, champs */
+.card{border:2px solid var(--ink)!important;border-radius:16px;box-shadow:4px 4px 0 var(--ink)!important}
+.btn{border-radius:999px;font-weight:700}
+.btn-primary,.btn-success{background:var(--harissa)!important;border-color:var(--harissa)!important;color:#fff!important}
+.btn-primary:hover,.btn-success:hover{background:var(--harissa-dark)!important}
+.form-control,.form-select{border:2px solid var(--ink)}
+.page-link{color:var(--ink)}.page-item.active .page-link{background:var(--harissa);border-color:var(--harissa)}
+
+/* Héros façon dos de hoodie */
+.hero{background:var(--ink);color:var(--cream);border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:2rem;overflow:hidden;margin-bottom:2rem}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem)}
+.hero .tag{font-weight:900;color:var(--sidi);font-size:2rem}
+.collage{position:relative;min-height:340px}
+.sticker{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5));translate:0 0;rotate:var(--r,0deg);transition:translate .7s cubic-bezier(.3,2.2,.4,1),scale .2s}
+.sticker.pulling{transition:scale .2s;cursor:grabbing;scale:1.08;z-index:5}
+@media(max-width:767px){.hero{grid-template-columns:1fr;padding:1.25rem}}
+
+/* 1. Toggle squash */
+.form-switch .form-check-input{width:3.1em;height:1.7em;appearance:none;background:#cfc6b4;border:2px solid var(--ink);border-radius:999px;position:relative;cursor:pointer;transition:background .25s}
+.form-switch .form-check-input::after{content:"";position:absolute;top:2px;left:2px;width:1.1em;height:1.1em;border-radius:999px;background:#fff;border:2px solid var(--ink);box-sizing:border-box;transition:left .28s var(--spring),width .18s}
+.form-switch .form-check-input:checked{background:var(--olive)}
+.form-switch .form-check-input:checked::after{left:calc(100% - 1.1em - 2px)}
+.form-switch .form-check-input:active::after{width:1.6em}
+.form-switch .form-check-input:checked:active::after{left:calc(100% - 1.6em - 2px)}
+
+/* 2. Maintenir pour supprimer */
+[data-hold]{position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none}
+[data-hold]::before{content:"";position:absolute;inset:0;background:var(--harissa-dark);transform:scaleX(0);transform-origin:left;transition:transform .2s;z-index:-1}
+[data-hold].holding{color:#fff!important;scale:.97}
+[data-hold].holding::before{transform:scaleX(1);transition:transform .9s linear}
+
+/* 3. Onglets glissants */
+.glide{position:relative}
+.glide-pill{position:absolute;left:0;top:0;border-radius:999px;background:var(--harissa);transition:transform .35s var(--spring),width .35s var(--spring),height .2s,opacity .2s;pointer-events:none;opacity:0}
+.sort-tabs{display:flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:999px;padding:3px;background:#fff}
+.sort-tabs label{flex:1;text-align:center;padding:.3rem .6rem;cursor:pointer;position:relative;z-index:1;font-weight:700;white-space:nowrap;border-radius:999px;transition:color .2s}
+.sort-tabs input{position:absolute;opacity:0;pointer-events:none}
+.sort-tabs input:focus-visible+label{outline:3px solid var(--sidi)}
+.sort-tabs input:checked+label{color:#fff;background:var(--harissa)}
+.sort-tabs.ready input:checked+label{background:transparent}
+
+/* 4. Menu depuis le bouton */
+.pop{position:relative}
+.pop>summary{list-style:none;cursor:pointer;background:var(--cream);color:var(--ink);border-radius:999px;padding:.35rem .9rem;font-weight:700}
+.pop>summary::-webkit-details-marker{display:none}
+.pop-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--cream);border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:.4rem;z-index:40;transform-origin:top right}
+.pop[open] .pop-menu{animation:grow .32s var(--spring)}
+.pop.closing .pop-menu{animation:grow .18s ease-in reverse forwards}
+.pop-menu a,.pop-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:.5rem .8rem;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.pop-menu a:hover,.pop-menu button:hover{background:var(--saffron)}
+@keyframes grow{from{transform:scale(.3,.1);opacity:0;border-radius:999px}}
+@media(max-width:575px){.pop-menu{position:static;margin-top:8px}}
+
+/* 5. Squelette puis contenu */
+.product-card img{transition:opacity .45s}
+.skeleton .sk,.skeleton img{position:relative}
+.skeleton img{opacity:0}
+.skeleton .card-title,.skeleton .card-body p,.skeleton .badge{color:transparent!important;background:#e9e0cc;border-radius:8px;animation:shimmer 1s ease-in-out infinite alternate}
+.skeleton .badge i{visibility:hidden}
+.skeleton .card-img-top-wrap{background:#e9e0cc;animation:shimmer 1s ease-in-out infinite alternate}
+.card-img-top-wrap{height:200px}.card-img-top-wrap img{width:100%}
+.card-body .card-title,.card-body p{transition:color .4s,background-color .4s}
+@keyframes shimmer{to{filter:brightness(1.1)}}
+
+/* 6. Bouton vers progression */
+[data-progress]{position:relative;overflow:hidden;isolation:isolate}
+[data-progress]::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--olive);z-index:-1}
+[data-progress].busy::after{width:100%;transition:width .8s cubic-bezier(.3,.7,.4,1)}
+[data-progress].done{background:var(--olive)!important;border-color:var(--olive)!important}
+
+/* 7. Recherche qui se déroule */
+.unroll{display:flex;align-items:center;background:var(--cream);border-radius:999px;margin:.25rem .5rem}
+.unroll input{width:0;border:0;background:transparent;padding:0;outline:0;transition:width .4s var(--spring),padding .3s}
+.unroll.open input{width:200px;padding:0 .2rem 0 .9rem}
+.unroll button{border:0;background:var(--saffron);border-radius:999px;width:34px;height:34px;flex:none}
+
+/* 8. Inclinaison au glisser */
+.tilt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--spring),box-shadow .2s;transform-style:preserve-3d}
+.product-card.tilt:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.tilt.tilting{transition:none}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}[data-hold].holding::before{transition:transform .9s linear!important}}

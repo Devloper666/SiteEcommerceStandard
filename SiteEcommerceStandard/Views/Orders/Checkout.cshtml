@@ -48,7 +48,7 @@
                     <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary">
                         <i class="bi bi-arrow-left"></i> Retour au panier
                     </a>
-                    <button type="submit" class="btn btn-primary flex-grow-1">
+                    <button type="submit" class="btn btn-primary flex-grow-1" data-progress>
                         <i class="bi bi-check-circle"></i> Confirmer la commande (@Model.TotalAmount.ToString("0.00") TND)
                     </button>
                 </div>

@@ -29,7 +29,7 @@
         </div>
 
         <form asp-action="DeleteProduct" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
-            <button type="submit" class="btn btn-danger">
+            <button type="submit" class="btn btn-danger" data-hold>
                 <i class="bi bi-trash me-1"></i>Supprimer définitivement
             </button>
             <a asp-action="Products" class="btn btn-outline-secondary">Annuler</a>

@@ -1,7 +1,7 @@
 @model SiteEcommerceStandard.Models.Product
 
-<div class="card product-card h-100 shadow-sm border-0">
-    <img src="@Url.Content(Model.ImageUrl ?? "")" class="card-img-top" alt="@Model.Name" />
+<div class="card product-card tilt h-100 shadow-sm border-0">
+    <div class="card-img-top-wrap"><img src="@Url.Content(Model.ImageUrl ?? "")" class="card-img-top" alt="@Model.Name" draggable="false" /></div>
     <div class="card-body d-flex flex-column">
         <div><span class="badge bg-success mb-2"><i class="bi bi-geo-alt"></i> @Model.Region</span></div>
         <h5 class="card-title">@Model.Name</h5>
@@ -12,7 +12,7 @@
             <form asp-controller="Cart" asp-action="Add" method="post" class="flex-fill">
                 <input type="hidden" name="productId" value="@Model.Id" />
                 <input type="hidden" name="quantity" value="1" />
-                <button type="submit" class="btn btn-primary btn-sm w-100" disabled="@(Model.Stock <= 0)">
+                <button type="submit" class="btn btn-primary btn-sm w-100" data-progress disabled="@(Model.Stock <= 0)">
                     <i class="bi bi-cart-plus"></i> Ajouter au panier
                 </button>
             </form>
