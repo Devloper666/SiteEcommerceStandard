@@ -7,6 +7,7 @@
 ## 1. Project Overview & Stack
 - **Project Name:** Bled Market (Site e-commerce de vente en ligne des produits du terroir tunisien)
 - **Institution:** ISIMG Gabès — LSIM3 (2026–2027)
+- **Supervisor:** Mme Asma Alakrout
 - **Framework:** ASP.NET Core MVC (`.NET 11.0`)
 - **Database:** SQL Server (`BledMarketDb` on `localhost`) via Entity Framework Core (Code First)
 - **Authentication:** ASP.NET Core Identity (`ApplicationUser`)
@@ -71,7 +72,7 @@
 
 ## 5. Remaining Phases & Requirements
 
-### ✅ Phase 4 — Product Catalog, Filters, Pagination & Details (**Merged via PR #3/#4 — Mohamed Aziz Khaldi**)
+### ✅ Phase 4 — Product Catalog, Filters, Pagination & Details (**Islem Mabrouk** — *merged via PR #3/#4 with Mohamed Aziz Khaldi*)
 - Created `ViewModels/CatalogViewModel.cs` and `Controllers/ProductsController.cs`:
   - `Index`: List products with **Pagination** (6 items/page), **Search** by keyword, **Filters** by `CategoryId`, `Region`, `minPrice` / `maxPrice`, and **Sort** by `Popularity` or `Price`.
   - `Details(int id)`: Full product details (image, description, region, price in TND, stock availability, "Ajouter au panier" button).

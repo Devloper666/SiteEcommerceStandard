@@ -2,7 +2,8 @@
 
 Application web e-commerce full-stack développée avec **ASP.NET Core MVC (.NET 11.0)**, **Entity Framework Core 11.0.1 (Code First)**, **SQL Server** et **ASP.NET Core Identity**.
 
-Projet académique — **ISIMG Gabès · LSIM3 (2026–2027)**.
+Projet académique — **ISIMG Gabès · LSIM3 (2026–2027)**  
+**Encadrante :** Mme Asma Alakrout
 
 ---
 
