@@ -8,7 +8,7 @@ using SiteEcommerceStandard.Models;
 
 namespace SiteEcommerceStandard.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -27,6 +27,13 @@ namespace SiteEcommerceStandard.Controllers
         [
             ".jpg", ".jpeg", ".png", ".webp", ".gif"
         ];
+
+        private static readonly string[] AllowedImageContentTypes =
+        [
+            "image/jpeg", "image/png", "image/webp", "image/gif"
+        ];
+
+        private const long MaxImageSizeBytes = 5 * 1024 * 1024;
 
         public AdminController(ApplicationDbContext context, IWebHostEnvironment env)
         {
@@ -96,17 +103,23 @@ namespace SiteEcommerceStandard.Controllers
                 ModelState.AddModelError(nameof(Product.Stock), "Le stock ne peut pas être négatif.");
             }
 
+            product.ImageUrl = product.ImageUrl?.Trim();
+
             if (imageFile != null && imageFile.Length > 0)
             {
-                var uploadedUrl = await SaveImageAsync(imageFile);
-                if (uploadedUrl == null)
+                var (uploadedUrl, uploadError) = await SaveImageAsync(imageFile);
+                if (uploadError != null)
                 {
-                    ModelState.AddModelError(string.Empty, "Format d'image non pris en charge (.jpg, .jpeg, .png, .webp, .gif uniquement).");
+                    ModelState.AddModelError(string.Empty, uploadError);
                 }
                 else
                 {
                     product.ImageUrl = uploadedUrl;
                 }
+            }
+            else if (!IsValidImageUrl(product.ImageUrl))
+            {
+                ModelState.AddModelError(nameof(Product.ImageUrl), "URL d'image invalide. Utilisez un chemin local /images/... ou une URL http(s)://.");
             }
 
             if (!ModelState.IsValid)
@@ -158,17 +171,23 @@ namespace SiteEcommerceStandard.Controllers
             if (existingProduct == null)
                 return NotFound();
 
+            product.ImageUrl = product.ImageUrl?.Trim();
+
             if (imageFile != null && imageFile.Length > 0)
             {
-                var uploadedUrl = await SaveImageAsync(imageFile);
-                if (uploadedUrl == null)
+                var (uploadedUrl, uploadError) = await SaveImageAsync(imageFile);
+                if (uploadError != null)
                 {
-                    ModelState.AddModelError(string.Empty, "Format d'image non pris en charge (.jpg, .jpeg, .png, .webp, .gif uniquement).");
+                    ModelState.AddModelError(string.Empty, uploadError);
                 }
                 else
                 {
                     product.ImageUrl = uploadedUrl;
                 }
+            }
+            else if (!IsValidImageUrl(product.ImageUrl))
+            {
+                ModelState.AddModelError(nameof(Product.ImageUrl), "URL d'image invalide. Utilisez un chemin local /images/... ou une URL http(s)://.");
             }
 
             if (!ModelState.IsValid)
@@ -447,11 +466,67 @@ namespace SiteEcommerceStandard.Controllers
             }
         }
 
-        private async Task<string?> SaveImageAsync(IFormFile imageFile)
+        private static bool IsValidImageUrl(string? url)
         {
+            if (string.IsNullOrWhiteSpace(url))
+                return true;
+
+            var trimmed = url.Trim();
+
+            // Autorise les chemins locaux sûrs sous /images/ sans traversée de répertoire
+            if (trimmed.StartsWith("/images/", StringComparison.OrdinalIgnoreCase)
+                && !trimmed.Contains("..", StringComparison.Ordinal)
+                && !trimmed.Contains('\\'))
+            {
+                return true;
+            }
+
+            // Autorise uniquement les URL absolues http ou https
+            return Uri.TryCreate(trimmed, UriKind.Absolute, out var uri)
+                && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+        }
+
+        private static bool HasValidImageSignature(ReadOnlySpan<byte> header, string extension)
+        {
+            return extension switch
+            {
+                ".jpg" or ".jpeg" => header.Length >= 3
+                    && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF,
+                ".png" => header.Length >= 8
+                    && header[0] == 0x89 && header[1] == 0x50 && header[2] == 0x4E && header[3] == 0x47
+                    && header[4] == 0x0D && header[5] == 0x0A && header[6] == 0x1A && header[7] == 0x0A,
+                ".gif" => header.Length >= 6
+                    && header[0] == 0x47 && header[1] == 0x49 && header[2] == 0x46 && header[3] == 0x38
+                    && (header[4] == 0x37 || header[4] == 0x39) && header[5] == 0x61,
+                ".webp" => header.Length >= 12
+                    && header[0] == 0x52 && header[1] == 0x49 && header[2] == 0x46 && header[3] == 0x46
+                    && header[8] == 0x57 && header[9] == 0x45 && header[10] == 0x42 && header[11] == 0x50,
+                _ => false
+            };
+        }
+
+        private async Task<(string? Url, string? Error)> SaveImageAsync(IFormFile imageFile)
+        {
+            if (imageFile.Length > MaxImageSizeBytes)
+                return (null, "L'image dépasse la taille maximale autorisée (5 Mo).");
+
             var extension = Path.GetExtension(imageFile.FileName).ToLowerInvariant();
             if (!AllowedImageExtensions.Contains(extension))
-                return null;
+                return (null, "Format d'image non pris en charge (.jpg, .jpeg, .png, .webp, .gif uniquement).");
+
+            if (!AllowedImageContentTypes.Contains(imageFile.ContentType.ToLowerInvariant()))
+                return (null, "Type MIME d'image invalide.");
+
+            // Vérification de la signature binaire réelle du fichier
+            var header = new byte[12];
+            int bytesRead;
+            await using (var readStream = imageFile.OpenReadStream())
+            {
+                bytesRead = await readStream.ReadAsync(header.AsMemory(0, header.Length));
+            }
+
+            if (!HasValidImageSignature(header.AsSpan(0, bytesRead), extension))
+                return (null, "Le contenu du fichier ne correspond pas à une image valide.");
 
             var imagesDir = Path.Combine(_env.WebRootPath, "images");
             Directory.CreateDirectory(imagesDir);
@@ -459,10 +534,12 @@ namespace SiteEcommerceStandard.Controllers
             var uniqueName = $"{Guid.NewGuid():N}{extension}";
             var filePath = Path.Combine(imagesDir, uniqueName);
 
-            using var stream = new FileStream(filePath, FileMode.Create);
-            await imageFile.CopyToAsync(stream);
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await imageFile.CopyToAsync(stream);
+            }
 
-            return "/images/" + uniqueName;
+            return ("/images/" + uniqueName, null);
         }
     }
 }

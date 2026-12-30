@@ -1,15 +1,53 @@
-﻿using SiteEcommerceStandard.Models;
+﻿using Microsoft.AspNetCore.Identity;
+using SiteEcommerceStandard.Models;
 
 namespace SiteEcommerceStandard.Data
 {
     public static class DbInitializer
     {
-        public static void Seed(IApplicationBuilder applicationBuilder)
+        public static async Task SeedAsync(IApplicationBuilder applicationBuilder)
         {
             using var serviceScope = applicationBuilder.ApplicationServices.CreateScope();
-            var context = serviceScope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            var services = serviceScope.ServiceProvider;
+            var context = services.GetRequiredService<ApplicationDbContext>();
+            var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
+            var configuration = services.GetRequiredService<IConfiguration>();
 
-            // Ne pas réinsérer les données si les catégories existent déjà
+            // Création idempotente du rôle Admin et du compte administrateur de démonstration
+            const string adminRole = "Admin";
+            if (!await roleManager.RoleExistsAsync(adminRole))
+            {
+                await roleManager.CreateAsync(new IdentityRole(adminRole));
+            }
+
+            var adminEmail = configuration["AdminSeed:Email"] ?? "admin@bledmarket.tn";
+            var adminPassword = configuration["AdminSeed:Password"] ?? "Admin@1234";
+
+            var adminUser = await userManager.FindByEmailAsync(adminEmail);
+            if (adminUser == null)
+            {
+                adminUser = new ApplicationUser
+                {
+                    UserName = adminEmail,
+                    Email = adminEmail,
+                    EmailConfirmed = true,
+                    FirstName = "Admin",
+                    LastName = "Bled Market"
+                };
+
+                var createResult = await userManager.CreateAsync(adminUser, adminPassword);
+                if (createResult.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(adminUser, adminRole);
+                }
+            }
+            else if (!await userManager.IsInRoleAsync(adminUser, adminRole))
+            {
+                await userManager.AddToRoleAsync(adminUser, adminRole);
+            }
+
+            // Ne pas réinsérer les données catalogue si les catégories existent déjà
             if (context.Categories.Any())
                 return;
 

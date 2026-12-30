@@ -51,7 +51,10 @@
                             {
                                 <a asp-controller="Account" asp-action="Profile"><i class="bi bi-person"></i> Mon Profil</a>
                                 <a asp-controller="Account" asp-action="ChangePassword"><i class="bi bi-key"></i> Mot de passe</a>
-                                <a asp-controller="Admin" asp-action="Index"><i class="bi bi-gear"></i> Administration</a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-controller="Admin" asp-action="Index"><i class="bi bi-gear"></i> Administration</a>
+                                }
                                 <form asp-controller="Account" asp-action="Logout" method="post">
                                     <button type="submit"><i class="bi bi-box-arrow-right"></i> Déconnexion</button>
                                 </form>
@@ -67,14 +70,33 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+    <div class="container bm-frame-wrap">
+        <div class="frame-stickers" aria-hidden="true">
+            <img class="edge-sticker edge-harissa" src="~/images/theme/sicam-harissa.png" alt="" />
+            <img class="edge-sticker edge-bab" src="~/images/theme/bab-tunisie.png" alt="" />
+            <img class="edge-sticker edge-hannibal" src="~/images/theme/hannibal.png" alt="" />
+            <img class="edge-sticker edge-degla" src="~/images/theme/deglet-nour.png" alt="" />
+        </div>
+        <div class="bm-zarbiya-shell">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
     </div>
 
 @if ((string?)ViewContext.RouteData.Values["controller"] is "Home" or "Products")
 {
+    <aside class="sliem-widget" aria-label="Sliem approuve">
+        <button type="button" class="sliem-tab" aria-expanded="false">✦ Très très bien !</button>
+        <div class="sliem-stage">
+            <button type="button" class="sliem-close" aria-label="Fermer Sliem">✕</button>
+            <div class="sliem-bubble">
+                <span class="sliem-kicker">✦ Sélection chic</span>
+                <strong>Très très bien !</strong>
+            </div>
+            <img class="sliem-img" src="~/images/theme/sliem.png" alt="Sliem - Choufli Hal" draggable="false" />
+        </div>
+    </aside>
     @await Component.InvokeAsync("DailyOffer")
 }
 

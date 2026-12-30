@@ -106,12 +106,21 @@
                             <tbody>
                                 @foreach (var order in Model)
                                 {
+                                    var badgeClass = order.Status switch
+                                    {
+                                        "Confirmée" => "bg-success",
+                                        "Livrée" => "bg-success",
+                                        "Expédiée" => "bg-info text-dark",
+                                        "En préparation" => "bg-warning text-dark",
+                                        "Annulée" => "bg-danger",
+                                        _ => "bg-primary"
+                                    };
                                     <tr>
                                         <td class="fw-semibold">@order.OrderNumber</td>
                                         <td>@order.FullName</td>
                                         <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
                                         <td class="text-end text-nowrap">@order.TotalAmount.ToString("0.00") TND</td>
-                                        <td><span class="badge bg-success">@order.Status</span></td>
+                                        <td><span class="badge @badgeClass">@order.Status</span></td>
                                         <td class="text-end">
                                             <a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-sm btn-outline-secondary">
                                                 Détails

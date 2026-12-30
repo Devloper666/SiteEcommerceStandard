@@ -1,12 +1,21 @@
 ﻿@model SiteEcommerceStandard.Models.Order
 @{
     ViewData["Title"] = "Détails de la commande";
+    var badgeClass = Model.Status switch
+    {
+        "Confirmée" => "bg-success",
+        "Livrée" => "bg-success",
+        "Expédiée" => "bg-info text-dark",
+        "En préparation" => "bg-warning text-dark",
+        "Annulée" => "bg-danger",
+        _ => "bg-primary"
+    };
 }
 
 <div class="card shadow-sm border-0 p-4 mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>Commande @Model.OrderNumber</h4>
-        <span class="badge bg-success fs-6">@Model.Status</span>
+        <span class="badge @badgeClass fs-6">@Model.Status</span>
     </div>
 
     <p class="text-muted mb-3">

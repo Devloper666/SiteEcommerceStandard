@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Accès refusé";
+}
+
+<div class="row justify-content-center mt-4 mb-4">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm border-0 p-4 p-md-5 text-center">
+            <div class="mb-3">
+                <i class="bi bi-shield-lock-fill text-danger" style="font-size: 3.5rem;"></i>
+            </div>
+            <h2 class="fw-bold mb-2">Accès refusé (403)</h2>
+            <p class="text-muted mb-4">
+                Vous n'avez pas les autorisations nécessaires pour accéder à l'espace d'administration de Bled Market.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary px-4">
+                    <i class="bi bi-house-door me-1"></i>Retour à l'accueil
+                </a>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-grid me-1"></i>Voir le catalogue
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

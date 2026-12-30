@@ -8,17 +8,17 @@
 <div class="mt-4 mb-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold mb-1" style="color: var(--bm-primary-dark);">
+            <h2 class="fw-bold mb-2 bm-page-title">
                 <i class="bi bi-cart3 me-2"></i>Mon Panier
             </h2>
-            <p class="text-muted mb-0">
+            <p class="text-muted mb-0 bm-page-subtitle">
                 <i class="bi bi-clock-history me-1"></i>Votre panier est sauvegardé automatiquement pendant <strong>3 jours</strong>.
             </p>
         </div>
         @if (Model.Any())
         {
             <form asp-controller="Cart" asp-action="Clear" method="post" class="mt-2 mt-sm-0">
-                <button type="submit" class="btn btn-outline-danger btn-sm" data-hold>
+                <button type="submit" class="btn btn-outline-danger btn-sm bm-btn-cream" data-hold>
                     <i class="bi bi-trash3 me-1"></i>Maintenir pour vider
                 </button>
             </form>

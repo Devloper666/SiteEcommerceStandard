@@ -15,13 +15,16 @@
             }
 
             <form asp-action="Profile" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
                 <div class="mb-3">
                     <label asp-for="FirstName" class="form-label"></label>
                     <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
                     <label asp-for="LastName" class="form-label"></label>
                     <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
                     <label asp-for="Email" class="form-label"></label>
@@ -39,8 +42,10 @@
                             <option value="+1">🇺🇸 +1</option>
                         </select>
                         <input asp-for="PhoneNumber" class="form-control" maxlength="12" minlength="8"
-                               pattern="\d{8,12}" inputmode="numeric" placeholder="20123456" />
+                               pattern="\d{8,12}" inputmode="numeric" placeholder="20123456"
+                               title="Entrez entre 8 et 12 chiffres (ex. 20123456)." />
                     </div>
+                    <span asp-validation-for="CountryCode" class="text-danger d-block"></span>
                     <span asp-validation-for="PhoneNumber" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
@@ -80,6 +85,15 @@
                     <tbody>
                         @foreach (var order in orders)
                         {
+                            var badgeClass = order.Status switch
+                            {
+                                "Confirmée" => "bg-success",
+                                "Livrée" => "bg-success",
+                                "Expédiée" => "bg-info text-dark",
+                                "En préparation" => "bg-warning text-dark",
+                                "Annulée" => "bg-danger",
+                                _ => "bg-primary"
+                            };
                             <tr>
                                 <td>
                                     <a asp-action="OrderDetails" asp-route-id="@order.Id" class="text-decoration-none fw-bold">
@@ -88,7 +102,7 @@
                                 </td>
                                 <td>@order.OrderDate.ToString("dd/MM/yyyy")</td>
                                 <td>@order.TotalAmount.ToString("0.00") TND</td>
-                                <td><span class="badge bg-success">@order.Status</span></td>
+                                <td><span class="badge @badgeClass">@order.Status</span></td>
                             </tr>
                         }
                     </tbody>
@@ -97,3 +111,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

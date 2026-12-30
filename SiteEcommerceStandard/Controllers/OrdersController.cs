@@ -91,13 +91,28 @@ namespace SiteEcommerceStandard.Controllers
             if (user == null)
                 return RedirectToAction("Login", "Account");
 
-            // Génération d'un numéro de commande unique : BM-2026-000001
-            var lastId = await _context.Orders.MaxAsync(o => (int?)o.Id) ?? 0;
-            var orderNumber = $"BM-{DateTime.Now.Year}-{(lastId + 1):D6}";
+            // Transaction SQL pour garantir la cohérence du stock et l'unicité du numéro de commande
+            await using var transaction = await _context.Database.BeginTransactionAsync();
 
+            foreach (var item in cartItems)
+            {
+                if (item.Product == null)
+                {
+                    ModelState.AddModelError(string.Empty, "Un produit de votre panier n'est plus disponible.");
+                }
+                else if (item.Product.Stock < item.Quantity)
+                {
+                    ModelState.AddModelError(string.Empty, $"Stock insuffisant pour « {item.Product.Name} » (disponible : {item.Product.Stock}).");
+                }
+            }
+
+            if (!ModelState.IsValid)
+                return View(model);
+
+            // Numéro temporaire unique avant attribution du format final basé sur l'identifiant SQL
             var order = new Order
             {
-                OrderNumber = orderNumber,
+                OrderNumber = $"TMP-{Guid.NewGuid():N}"[..20],
                 OrderDate = DateTime.Now,
                 Status = "Confirmée",
                 TotalAmount = model.TotalAmount,
@@ -111,23 +126,27 @@ namespace SiteEcommerceStandard.Controllers
 
             foreach (var item in cartItems)
             {
-                if (item.Product == null) continue;
-
+                var product = item.Product!;
                 order.OrderItems.Add(new OrderItem
                 {
                     ProductId = item.ProductId,
                     Quantity = item.Quantity,
-                    UnitPrice = item.Product.PriceToday(offerId)
+                    UnitPrice = product.PriceToday(offerId)
                 });
 
-                // Mise à jour du stock et de la popularité
-                item.Product.Stock = Math.Max(0, item.Product.Stock - item.Quantity);
-                item.Product.Popularity += item.Quantity;
+                // Décrémentation atomique du stock et incrément de la popularité
+                product.Stock -= item.Quantity;
+                product.Popularity += item.Quantity;
             }
 
             _context.Orders.Add(order);
             _context.CartItems.RemoveRange(cartItems);
             await _context.SaveChangesAsync();
+
+            // Génération définitive du numéro de commande unique : BM-2026-000001
+            order.OrderNumber = $"BM-{DateTime.Now.Year}-{order.Id:D6}";
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             return RedirectToAction("Confirmation", new { id = order.Id });
         }

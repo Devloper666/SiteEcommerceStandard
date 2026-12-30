@@ -107,13 +107,65 @@
     ['pointerleave', 'pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, reset));
   });
 
-  // 9. Tirage élastique des autocollants
+  // 9. Tirage élastique des autocollants (héros + bordures de la zarbiya)
   const band = v => Math.sign(v) * 90 * (1 - Math.exp(-Math.abs(v) / 120));
-  all('.sticker').forEach(s => {
+  all('.sticker, .edge-sticker').forEach(s => {
     let from;
     s.addEventListener('pointerdown', e => { e.preventDefault(); from = [e.clientX, e.clientY]; s.setPointerCapture(e.pointerId); s.classList.add('pulling'); });
     s.addEventListener('pointermove', e => { if (from) s.style.translate = `${band(e.clientX - from[0])}px ${band(e.clientY - from[1])}px`; });
     ['pointerup', 'pointercancel'].forEach(n => s.addEventListener(n, () => { from = null; s.classList.remove('pulling'); s.style.translate = ''; }));
+  });
+
+  // 10. Vibration séquentielle des autocollants (un seul à la fois : 3s immobile, 0.5s de mouvement)
+  const edgeStickers = all('.edge-sticker');
+  if (edgeStickers.length) {
+    // Ordre croisé gauche/droite pour un rythme naturel
+    const order = [0, 3, 2, 1].filter(i => i < edgeStickers.length);
+    let step = 0;
+    const triggerNext = () => {
+      const el = edgeStickers[order[step % order.length]];
+      step++;
+      if (!el.classList.contains('pulling')) {
+        el.classList.remove('is-wiggling');
+        void el.offsetWidth;
+        el.classList.add('is-wiggling');
+        setTimeout(() => el.classList.remove('is-wiggling'), 520);
+      }
+      setTimeout(triggerNext, 3500);
+    };
+    setTimeout(triggerNext, 3000);
+  }
+
+  // 11. Rebond élastique global sur le défilement et les clics interactifs
+  const shell = document.querySelector('.bm-zarbiya-shell');
+  if (shell) {
+    let stretch = 0, snapTimer;
+    addEventListener('wheel', e => {
+      const atTop = scrollY <= 0 && e.deltaY < 0;
+      const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && e.deltaY > 0;
+      if (!atTop && !atBottom) return;
+      stretch = clamp(stretch - e.deltaY * 0.14, 24);
+      shell.style.transition = 'none';
+      shell.style.transform = `translateY(${stretch}px) scaleY(${1 + Math.abs(stretch) / 900})`;
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(() => {
+        stretch = 0;
+        shell.style.transition = 'transform .55s cubic-bezier(.34,1.56,.64,1)';
+        shell.style.transform = '';
+      }, 90);
+    }, { passive: true });
+  }
+
+  document.addEventListener('pointerdown', e => {
+    const target = e.target.closest('.btn, .product-card, .page-link, .badge');
+    if (!target) return;
+    target.classList.remove('elastic-pop');
+  });
+  document.addEventListener('pointerup', e => {
+    const target = e.target.closest('.btn, .badge');
+    if (!target || target.hasAttribute('data-hold')) return;
+    void target.offsetWidth;
+    target.classList.add('elastic-pop');
   });
 })();
 
@@ -191,4 +243,15 @@
   };
   const timer = setInterval(tick, 1000);
   tick();
+})();
+
+// Widget Sliem (Choufli Hal) : ouverture / fermeture
+(() => {
+  const w = document.querySelector('.sliem-widget');
+  if (!w) return;
+  const tab = w.querySelector('.sliem-tab');
+  const show = open => { w.classList.toggle('open', open); tab.setAttribute('aria-expanded', open); };
+  tab.addEventListener('click', () => { sessionStorage.removeItem('sliemClosed'); show(true); });
+  w.querySelector('.sliem-close').addEventListener('click', () => { sessionStorage.setItem('sliemClosed', '1'); show(false); });
+  show(innerWidth >= 992 && !sessionStorage.getItem('sliemClosed'));
 })();

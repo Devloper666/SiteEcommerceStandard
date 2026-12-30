@@ -67,10 +67,12 @@
                             <option value="@img"></option>
                         }
                     </datalist>
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
                 </div>
                 <div class="col-md-5 mb-3">
                     <label for="imageFile" class="form-label">Remplacer par une nouvelle image</label>
                     <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif" />
+                    <small class="text-muted">.jpg, .jpeg, .png, .webp, .gif (5 Mo max).</small>
                 </div>
                 <div class="col-md-2 mb-3 text-center">
                     @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))

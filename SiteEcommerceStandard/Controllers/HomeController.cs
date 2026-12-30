@@ -32,6 +32,14 @@ public class HomeController : Controller
         return View();
     }
 
+    // Page dédiée pour les codes d'erreur HTTP (404, 403, etc.)
+    public IActionResult StatusCodePage(int code)
+    {
+        Response.StatusCode = code;
+        ViewBag.StatusCode = code;
+        return View("NotFound");
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

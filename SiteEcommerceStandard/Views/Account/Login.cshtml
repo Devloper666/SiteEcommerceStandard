@@ -24,10 +24,13 @@
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="Password" class="form-label"></label>
+                    <label asp-for="Password" for="loginPassword" class="form-label"></label>
                     <div class="input-group">
                         <input asp-for="Password" id="loginPassword" class="form-control" />
-                        <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('loginPassword', this)">
+                        <button type="button" class="btn btn-outline-secondary"
+                                aria-label="Afficher ou masquer le mot de passe"
+                                title="Afficher ou masquer le mot de passe"
+                                onclick="togglePassword('loginPassword', this)">
                             <i class="bi bi-eye"></i>
                         </button>
                     </div>

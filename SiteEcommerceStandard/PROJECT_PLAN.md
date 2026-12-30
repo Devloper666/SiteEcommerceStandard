@@ -20,8 +20,7 @@
 |---|---|
 | **Fadi Mrabti** | Project setup, SQL Server & EF Core Models/DbContext/Seed Data, Checkout & Order module (`BM-2026-XXXXXX`) |
 | **Adem Mahmoudi** | Bootstrap 5 Layout & Theme, Shopping Cart (3-day DB persistence), Admin Bonus (CRUD Products/Categories) |
-| **Mohamed Aziz Khaldi** | ASP.NET Core Identity (Register, Login, Logout), User Profile & Order History |
-| **Islem Mabrouk** | Home & Product Catalog, Pagination, Filters (Category, Price, Popularity, Region), Product Details |
+| **Mohamed Aziz Khaldi** | ASP.NET Core Identity (Register, Login, Logout), User Profile & Order History, Home & Product Catalog, Pagination, Filters (Category, Price, Popularity, Region), Product Details |
 
 ---
 
@@ -100,12 +99,30 @@
 
 ### ✅ Phase 7 — Order History & Admin Bonus (**Mohamed Aziz Khaldi** & **Adem Mahmoudi**)
 - **Mohamed Aziz (✅ Verified end-to-end):** Full flow tested live on `http://localhost:5287` — `Catalogue` → `Details` → `Cart` (qty `2`, survived Login) → `Checkout` → `Confirmation` (`BM-2026-000001`, `65.00 TND`) → `Account/Profile` (`Historique de mes commandes` + `OrderDetails` + profile update + `ChangePassword` page). Verified directly in SQL Server (`Stock: 50 → 48`, `Popularity: 98 → 100`).
-- **Adem (Bonus — ✅ Verified):** `Controllers/AdminController.cs` (`[Authorize]`) and `Views/Admin/` (`Index`, `Products`, `Categories`, `Orders` showing `BM-2026-000001`).
-- *Minor UX notes to polish later:*
-  - Unauthenticated redirect to `/Account/Login` always appends `?expired=true` even for first-time visitors (should distinguish guest vs expired session).
-  - Status badge `Confirmée` is green on `/Admin` & `/Account/Profile` but blue on `/Admin/Orders`.
-  - Minor CSS double caret (`▼`) observed on `<select>` dropdowns in `/Products` and `/Account/Profile`.
-  - `AdminController` currently allows any authenticated user (`[Authorize]` without `Roles = "Admin"`).
+- **Adem (Bonus — ✅ Verified):** `Controllers/AdminController.cs` (`[Authorize(Roles = "Admin")]`) and `Views/Admin/` (`Index`, `Products`, `Categories`, `Orders`, `OrderDetails`).
+
+### ✅ Audit, Security & UI Fixes (Post-Phase 7)
+- **NuGet Security:** Upgraded all 5 EF Core & ASP.NET Core Identity packages from `11.0.0` to `11.0.1` — `dotnet list package --vulnerable --include-transitive` reports **0 vulnerable packages** (`NU1902` cleared).
+- **Admin RBAC & AccessDenied:**
+  - `Data/DbInitializer.cs` (`SeedAsync`) idempotently seeds the `"Admin"` role and demo admin account (`admin@bledmarket.tn` / `Admin@1234`, configurable via `AdminSeed:Email` & `AdminSeed:Password`).
+  - `AdminController` restricted to `[Authorize(Roles = "Admin")]`; `Administration` link in `_Layout.cshtml` only visible when `User.IsInRole("Admin")`.
+  - Added `AccountController.AccessDenied()` + styled `Views/Account/AccessDenied.cshtml` (HTTP 403).
+- **Auth & Cookie Hardening:**
+  - Identity lockout enabled (`MaxFailedAccessAttempts = 5`, `DefaultLockoutTimeSpan = 10 min`, `lockoutOnFailure: true` with French lockout error).
+  - Cookie explicitly configured (`HttpOnly = true`, `SameSite = Lax`, `SecurePolicy = SameAsRequest`, `AccessDeniedPath = "/Account/AccessDenied"`).
+  - `AccountController.Profile` validates `CountryCode` against allow-list and checks `IdentityResult` from `UpdateAsync`.
+- **Image Upload & URL Security (`AdminController`):**
+  - `IsValidImageUrl()` restricts `ImageUrl` to empty, safe local `/images/...` (no `..` or `\`), or `http://`/`https://` URIs.
+  - `SaveImageAsync()` enforces 5 MB limit, `image/*` MIME allow-list, extension allow-list, and magic-byte header verification (JPEG/PNG/GIF/WEBP).
+- **Checkout Integrity & DB Uniqueness:**
+  - Added unique index `IX_Orders_OrderNumber` in `ApplicationDbContext.OnModelCreating` + migration `20261230185139_AddOrderNumberUniqueIndex`.
+  - Wrapped `OrdersController.Checkout` POST in a SQL transaction, re-verifies `Stock >= Quantity` before creating the order, and generates race-free sequential `BM-YYYY-XXXXXX` from the inserted SQL `Order.Id`.
+- **Real Zarbiya Theme & UX/Accessibility Polish:**
+  - Real Kairouan wool rug frame (`real-zarbiya-body.jpg` + cream tassels), 4 large draggable outer edge stickers with staggered single-sticker wiggle, Sliem bottom-left widget, Louage bottom-right widget, global elastic feedback, and `<select>` double-caret fix.
+  - Styled error/404 page via `app.UseStatusCodePagesWithReExecute("/Home/StatusCodePage", "?code={0}")` (`HomeController.StatusCodePage` + `Views/Home/NotFound.cshtml`).
+  - Crisp dark pill contrast on `/Cart` and `/Admin` headers/subtitles (`.bm-page-title`, `.bm-page-subtitle`) and cream backing on `Maintenir pour vider` (`.bm-btn-cream`) & back buttons.
+  - Consistent order status badges (`Confirmée`/`Livrée` -> `bg-success`, `Expédiée` -> `bg-info text-dark`, `En préparation` -> `bg-warning text-dark`, `Annulée` -> `bg-danger`) across `Admin/Index`, `Admin/Orders`, `Admin/OrderDetails`, `Account/Profile`, and `Account/OrderDetails`.
+  - Mobile `390x844` filter buttons (`flex-wrap`, `text-nowrap`), matching `<label for="...">` attributes on `Login`/`Register`, `aria-label`/`title` on all password eye toggle buttons, `_ValidationScriptsPartial` + phone validation hints on `Profile`, and `ImageUrl` validation spans on `CreateProduct`/`EditProduct`.
 
 ### ⏳ Phase 8 — Final Testing & Deliverables (**All Team**)
 - End-to-end testing in Google Chrome + SQL Server verification in SSMS 22.

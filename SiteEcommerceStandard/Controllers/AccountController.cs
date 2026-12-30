@@ -14,6 +14,11 @@ namespace SiteEcommerceStandard.Controllers
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly ApplicationDbContext _context;
 
+        private static readonly string[] AllowedCountryCodes =
+        [
+            "+216", "+33", "+213", "+212", "+218", "+1"
+        ];
+
         public AccountController(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
@@ -74,7 +79,7 @@ namespace SiteEcommerceStandard.Controllers
                 return View(model);
 
             var result = await _signInManager.PasswordSignInAsync(
-                model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
+                model.Email, model.Password, model.RememberMe, lockoutOnFailure: true);
 
             if (result.Succeeded)
             {
@@ -82,6 +87,12 @@ namespace SiteEcommerceStandard.Controllers
                     return Redirect(returnUrl);
 
                 return RedirectToAction("Index", "Home");
+            }
+
+            if (result.IsLockedOut)
+            {
+                ModelState.AddModelError(string.Empty, "Compte temporairement verrouillé après plusieurs tentatives échouées. Veuillez réessayer dans 10 minutes.");
+                return View(model);
             }
 
             ModelState.AddModelError(string.Empty, "Email ou mot de passe incorrect.");
@@ -95,6 +106,14 @@ namespace SiteEcommerceStandard.Controllers
         {
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
+        }
+
+        // GET: /Account/AccessDenied
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            Response.StatusCode = 403;
+            return View();
         }
 
         // GET: /Account/Profile
@@ -137,6 +156,11 @@ namespace SiteEcommerceStandard.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return RedirectToAction("Login");
 
+            if (!AllowedCountryCodes.Contains(model.CountryCode))
+            {
+                ModelState.AddModelError(nameof(ProfileViewModel.CountryCode), "Indicatif téléphonique invalide.");
+            }
+
             if (ModelState.IsValid)
             {
                 user.FirstName = model.FirstName;
@@ -147,10 +171,18 @@ namespace SiteEcommerceStandard.Controllers
                 user.Address = model.Address;
                 user.City = model.City;
 
-                await _userManager.UpdateAsync(user);
-                TempData["SuccessMessage"] = "Profil mis à jour avec succès !";
-                return RedirectToAction("Profile");
+                var updateResult = await _userManager.UpdateAsync(user);
+                if (updateResult.Succeeded)
+                {
+                    TempData["SuccessMessage"] = "Profil mis à jour avec succès !";
+                    return RedirectToAction("Profile");
+                }
+
+                foreach (var error in updateResult.Errors)
+                    ModelState.AddModelError(string.Empty, error.Description);
             }
+
+            model.Email = user.Email ?? string.Empty;
 
             ViewBag.Orders = await _context.Orders
                 .Where(o => o.UserId == user.Id)

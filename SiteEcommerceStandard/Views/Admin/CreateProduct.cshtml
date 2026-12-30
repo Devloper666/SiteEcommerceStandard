@@ -65,12 +65,13 @@
                             <option value="@img"></option>
                         }
                     </datalist>
-                    <small class="text-muted">Choisissez une image existante ou saisissez un chemin/URL.</small>
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                    <small class="text-muted d-block">Choisissez une image existante ou saisissez un chemin /images/... ou une URL http(s)://.</small>
                 </div>
                 <div class="col-md-6 mb-3">
                     <label for="imageFile" class="form-label">Ou téléverser une nouvelle image</label>
                     <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif" />
-                    <small class="text-muted">Optionnel — remplace le chemin ci-contre si renseigné.</small>
+                    <small class="text-muted">Optionnel — .jpg, .jpeg, .png, .webp, .gif (5 Mo max).</small>
                 </div>
             </div>
 
