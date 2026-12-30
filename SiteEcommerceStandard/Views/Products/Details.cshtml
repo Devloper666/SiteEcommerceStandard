@@ -1,20 +1,43 @@
 @model SiteEcommerceStandard.Models.Product
 @{
     ViewData["Title"] = Model.Name;
+    var offerId = (int?)ViewBag.OfferId;
+    var unitPrice = SiteEcommerceStandard.Data.DailyOfferQueries.PriceToday(Model, offerId);
+    var isDailyOffer = unitPrice < Model.Price;
 }
 
 <a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3"><i class="bi bi-arrow-left"></i> Retour au catalogue</a>
 
 <div class="row g-4">
-    <div class="col-md-6">
+    <div class="col-md-6 position-relative">
         <img src="@Url.Content(Model.ImageUrl ?? "")" alt="@Model.Name" class="img-fluid rounded shadow-sm w-100 tilt" draggable="false" />
+        @if (isDailyOffer)
+        {
+            <span class="badge card-offer-badge details-offer-badge">Offre du jour -@DailyOffer.DiscountPercent%</span>
+        }
     </div>
     <div class="col-md-6">
         <h2>@Model.Name</h2>
         <p class="text-muted mb-2">@Model.Category?.Name</p>
-        <p><span class="badge bg-success"><i class="bi bi-geo-alt"></i> @Model.Region</span></p>
+        <p>
+            <span class="badge bg-success"><i class="bi bi-geo-alt"></i> @Model.Region</span>
+            @if (isDailyOffer)
+            {
+                <span class="badge bg-danger ms-1">Offre du jour -@DailyOffer.DiscountPercent%</span>
+            }
+        </p>
         <p>@Model.Description</p>
-        <p class="fw-bold fs-3">@Model.Price.ToString("0.00") TND</p>
+        @if (isDailyOffer)
+        {
+            <p class="fw-bold fs-3">
+                <del class="text-muted fs-5 me-2">@Model.Price.ToString("0.00") TND</del>
+                <span class="offer-price-accent">@unitPrice.ToString("0.00") TND</span>
+            </p>
+        }
+        else
+        {
+            <p class="fw-bold fs-3">@Model.Price.ToString("0.00") TND</p>
+        }
 
         @if (Model.Stock > 0)
         {

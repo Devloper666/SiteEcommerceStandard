@@ -7,6 +7,12 @@
   // 2. Maintenir pour supprimer
   all('[data-hold]').forEach(btn => {
     let timer;
+    if (!btn.textContent.toLowerCase().includes('maintenir')) {
+      const hint = document.createElement('span');
+      hint.className = 'hold-hint';
+      hint.textContent = ' (maintenir)';
+      btn.appendChild(hint);
+    }
     const start = () => { if (timer) return; btn.classList.add('holding');
       timer = setTimeout(() => { btn.dataset.confirmed = '1'; btn.form.requestSubmit(btn); }, 900); };
     const stop = () => { clearTimeout(timer); timer = null; btn.classList.remove('holding'); };
@@ -14,7 +20,14 @@
     btn.addEventListener('pointerdown', e => { if (e.button === 0) start(); });
     ['pointerup', 'pointerleave', 'pointercancel', 'blur', 'keyup'].forEach(n => btn.addEventListener(n, stop));
     btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } });
-    btn.addEventListener('click', e => { if (!btn.dataset.confirmed) e.preventDefault(); });
+    btn.addEventListener('click', e => {
+      if (!btn.dataset.confirmed) {
+        e.preventDefault();
+        btn.classList.remove('hold-nudge');
+        void btn.offsetWidth;
+        btn.classList.add('hold-nudge');
+      }
+    });
   });
 
   // 3. Onglets glissants (navigation et tri)
@@ -63,8 +76,8 @@
     e.preventDefault();
     if (btn.classList.contains('busy')) return;
     btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true');
-    setTimeout(() => { btn.classList.add('done'); btn.innerHTML = '<i class="bi bi-check-lg"></i> C\'est parti'; }, 800);
-    setTimeout(() => { e.target.dataset.sending = '1'; e.target.submit(); }, 1100);
+    setTimeout(() => { btn.classList.add('done'); btn.innerHTML = '<i class="bi bi-check-lg"></i> C\'est parti'; }, 350);
+    setTimeout(() => { e.target.dataset.sending = '1'; e.target.submit(); }, 500);
   });
   addEventListener('pageshow', e => { if (e.persisted && document.querySelector('.busy')) location.reload(); });
 

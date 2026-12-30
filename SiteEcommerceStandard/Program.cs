@@ -20,8 +20,12 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
     options.Events.OnRedirectToLogin = context =>
     {
-        context.Response.Redirect("/Account/Login?expired=true&returnUrl=" +
-            Uri.EscapeDataString(context.Request.Path + context.Request.QueryString));
+        var returnUrl = Uri.EscapeDataString(context.Request.Path + context.Request.QueryString);
+        var hadAuthCookie = context.Request.Cookies.ContainsKey(".AspNetCore.Identity.Application");
+        var redirectUrl = hadAuthCookie
+            ? $"/Account/Login?expired=true&returnUrl={returnUrl}"
+            : $"/Account/Login?returnUrl={returnUrl}";
+        context.Response.Redirect(redirectUrl);
         return Task.CompletedTask;
     };
 });

@@ -77,7 +77,15 @@
   - `Details(int id)`: Full product details (image, description, region, price in TND, stock availability, "Ajouter au panier" button).
 - Created `Views/Shared/_ProductCard.cshtml`, `Views/Products/Index.cshtml`, `Views/Products/Details.cshtml`.
 - Updated `Controllers/HomeController.cs` and `Views/Home/Index.cshtml` with Bled Market banner + top 3 featured products.
-- *Pending team review:* PR #5 (Theme *Tapis & Harissa* + *Offre du jour / Louage* -20% + password strength meter).
+- *Completed PR #5 merge & polish:* Theme *Tapis & Harissa* + *Offre du jour / Louage* (-20%) + password strength meter & Caps Lock warning merged into `master` with improvements:
+  - Stable daily offer selection (`DailyOffer.PickId` deterministic per-day score, immune to unrelated stock changes).
+  - Consistent `-20%` offer display on `_ProductCard.cshtml`, `Products/Details.cshtml`, `Cart/Index.cshtml`, `Orders/Checkout.cshtml`, and the Louage widget.
+  - Clear ` (maintenir)` hint (no duplicate label) and shake nudge on `[data-hold]` delete buttons.
+  - Snappier `[data-progress]` submit animation (`350ms / 500ms` instead of `800ms / 1100ms`).
+  - `Administration` link hidden from the `Compte` menu when logged out.
+  - Merged duplicate `body` rule in `wwwroot/css/theme.css`.
+  - Fixed guest redirect on `/Account/Login` (only shows `?expired=true` if an expired Identity cookie was present).
+  - Aligned `Confirmée` status badge to `bg-success` across `/Admin`, `/Admin/Orders`, and `/Account/Profile`.
 
 ### ✅ Phase 5 — Shopping Cart (**Adem Mahmoudi**)
 - Added `UpdatedAt` property to `Models/CartItem.cs` with EF Core migration `20261225214849_AddCartItemUpdatedAt`.
@@ -89,9 +97,14 @@
 - Created `ViewModels/CheckoutViewModel.cs`, `Controllers/OrdersController.cs` (`[Authorize]`, reads `BledMarketCartId` cookie, generates unique `BM-2026-XXXXXX` order number, updates `Product.Stock` and `Product.Popularity`, clears `CartItems`), and views `Views/Orders/Checkout.cshtml` & `Confirmation.cshtml`.
 - Converted existing Arabic code comments to French in `DbInitializer.cs`, `Program.cs`, `_Layout.cshtml`, and `site.css`.
 
-### ⏳ Phase 7 — Order History & Admin Bonus (**Mohamed Aziz Khaldi** & **Adem Mahmoudi**)
-- **Mohamed Aziz:** Verify full order history list + order details modal/page in `Account/Profile`.
-- **Adem (Bonus — ✅ Completed):** Created `Controllers/AdminController.cs` (`[Authorize]`) and `Views/Admin/` (`Index`, `_AdminNav`, CRUD for `Products` & `Categories`, `Orders` & `OrderDetails`), linked from `_Layout.cshtml`.
+### ✅ Phase 7 — Order History & Admin Bonus (**Mohamed Aziz Khaldi** & **Adem Mahmoudi**)
+- **Mohamed Aziz (✅ Verified end-to-end):** Full flow tested live on `http://localhost:5287` — `Catalogue` → `Details` → `Cart` (qty `2`, survived Login) → `Checkout` → `Confirmation` (`BM-2026-000001`, `65.00 TND`) → `Account/Profile` (`Historique de mes commandes` + `OrderDetails` + profile update + `ChangePassword` page). Verified directly in SQL Server (`Stock: 50 → 48`, `Popularity: 98 → 100`).
+- **Adem (Bonus — ✅ Verified):** `Controllers/AdminController.cs` (`[Authorize]`) and `Views/Admin/` (`Index`, `Products`, `Categories`, `Orders` showing `BM-2026-000001`).
+- *Minor UX notes to polish later:*
+  - Unauthenticated redirect to `/Account/Login` always appends `?expired=true` even for first-time visitors (should distinguish guest vs expired session).
+  - Status badge `Confirmée` is green on `/Admin` & `/Account/Profile` but blue on `/Admin/Orders`.
+  - Minor CSS double caret (`▼`) observed on `<select>` dropdowns in `/Products` and `/Account/Profile`.
+  - `AdminController` currently allows any authenticated user (`[Authorize]` without `Roles = "Admin"`).
 
 ### ⏳ Phase 8 — Final Testing & Deliverables (**All Team**)
 - End-to-end testing in Google Chrome + SQL Server verification in SSMS 22.

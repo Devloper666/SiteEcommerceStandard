@@ -72,6 +72,7 @@ namespace SiteEcommerceStandard.Controllers
                 TotalItems = totalItems
             };
 
+            ViewBag.OfferId = await _context.DailyOfferIdAsync();
             return View(model);
         }
 
@@ -86,6 +87,7 @@ namespace SiteEcommerceStandard.Controllers
             if (product == null)
                 return NotFound();
 
+            ViewBag.OfferId = await _context.DailyOfferIdAsync();
             return View(product);
         }
     }

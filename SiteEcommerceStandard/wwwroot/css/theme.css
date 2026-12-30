@@ -1,7 +1,7 @@
 /* Thème "Tapis & Harissa" — supprimer ce fichier et theme.js pour revenir à l'ancien design */
 :root{--ink:#161413;--cream:#fbf5e9;--harissa:#c92a20;--harissa-dark:#97190f;--sidi:#1673c2;--saffron:#f6c915;--olive:#3d7a35;
       --bm-primary:var(--harissa);--bm-primary-dark:var(--harissa-dark);--spring:cubic-bezier(.34,1.56,.64,1)}
-body{background:#8e1f1b url(../images/theme/carpet.svg) fixed;background-size:420px;color:var(--ink);margin:0;min-height:100vh;display:flex;flex-direction:column}
+body{background:#8e1f1b url(../images/theme/carpet.svg);background-size:420px;color:var(--ink);margin:0;min-height:100vh;display:flex;flex-direction:column}
 body>.container{flex:1}
 main{background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:1.5rem!important;box-shadow:8px 8px 0 rgba(22,20,19,.55);margin-bottom:1.5rem}
 h1,h2,h3{font-weight:900;letter-spacing:-.01em}
@@ -45,6 +45,9 @@ h1,h2,h3{font-weight:900;letter-spacing:-.01em}
 [data-hold]::before{content:"";position:absolute;inset:0;background:var(--harissa-dark);transform:scaleX(0);transform-origin:left;transition:transform .2s;z-index:-1}
 [data-hold].holding{color:#fff!important;scale:.97}
 [data-hold].holding::before{transform:scaleX(1);transition:transform .9s linear}
+[data-hold].hold-nudge{animation:hold-shake .28s ease-in-out}
+.hold-hint{font-size:.72em;opacity:.8;font-weight:600}
+@keyframes hold-shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 
 /* 3. Onglets glissants */
 .glide{position:relative}
@@ -83,7 +86,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.01em}
 /* 6. Bouton vers progression */
 [data-progress]{position:relative;overflow:hidden;isolation:isolate}
 [data-progress]::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--olive);z-index:-1}
-[data-progress].busy::after{width:100%;transition:width .8s cubic-bezier(.3,.7,.4,1)}
+[data-progress].busy::after{width:100%;transition:width .35s cubic-bezier(.3,.7,.4,1)}
 [data-progress].done{background:var(--olive)!important;border-color:var(--olive)!important}
 
 /* 7. Recherche qui se déroule */
@@ -102,7 +105,11 @@ h1,h2,h3{font-weight:900;letter-spacing:-.01em}
 /* Fond noir pendant le rebond élastique (le tapis défile avec la page) */
 html{background:var(--ink)}
 html.at-bottom{background:#8e1f1b}
-body{background:#8e1f1b url(../images/theme/carpet.svg);background-size:420px}
+
+/* Badges et prix de l'offre du jour dans le catalogue et les fiches */
+.card-offer-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--saffron);color:var(--ink);border:2px solid var(--ink);font-weight:900;box-shadow:2px 2px 0 var(--ink)}
+.details-offer-badge{top:14px;left:26px}
+.offer-price-accent{color:var(--harissa)}
 
 /* Pied de page sans bande */
 .footer{background:none;border:0!important;color:#fff!important;text-align:center;font-weight:700;text-shadow:0 0 4px #000,0 0 8px #000,0 1px 2px #000}

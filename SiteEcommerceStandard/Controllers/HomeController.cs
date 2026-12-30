@@ -23,6 +23,7 @@ public class HomeController : Controller
             .Take(3)
             .ToListAsync();
 
+        ViewBag.OfferId = await _context.DailyOfferIdAsync();
         return View(featured);
     }
 
