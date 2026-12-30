@@ -1,7 +1,7 @@
 /* Thème "Tapis & Harissa" — supprimer ce fichier et theme.js pour revenir à l'ancien design */
 :root{--ink:#161413;--cream:#fbf5e9;--harissa:#c92a20;--harissa-dark:#97190f;--sidi:#1673c2;--saffron:#f6c915;--olive:#3d7a35;
       --bm-primary:var(--harissa);--bm-primary-dark:var(--harissa-dark);--spring:cubic-bezier(.34,1.56,.64,1)}
-body{background:#8e1f1b url(../images/theme/carpet.svg);background-size:420px;color:var(--ink);margin:0;min-height:100vh;display:flex;flex-direction:column}
+body{background:var(--ink) url(../images/theme/hoodie-bg.jpg) repeat;background-size:640px 640px;color:var(--ink);margin:0;min-height:100vh;display:flex;flex-direction:column}
 body>.container{flex:1}
 main{background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:1.5rem!important;box-shadow:8px 8px 0 rgba(22,20,19,.55);margin-bottom:1.5rem}
 h1,h2,h3{font-weight:900;letter-spacing:-.01em}
@@ -10,7 +10,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.01em}
 /* Barre de navigation */
 .navbar{background:var(--ink)!important;border-bottom:4px solid var(--saffron)!important;position:relative;z-index:30}
 .navbar .navbar-brand{color:var(--cream)!important;display:flex;align-items:center;gap:.4rem}
-.navbar-brand img{width:30px;height:34px}
+.navbar-brand img{width:38px;height:auto}
 .navbar .nav-link,.navbar .nav-link.text-dark{color:var(--cream)!important;position:relative;z-index:1}
 .navbar-toggler{background:var(--cream)}
 .footer{position:static!important;background:var(--ink);color:var(--cream)!important;border-top:4px solid var(--saffron)!important;line-height:1.5!important;padding:1rem 0;white-space:normal!important}
@@ -24,10 +24,11 @@ h1,h2,h3{font-weight:900;letter-spacing:-.01em}
 .page-link{color:var(--ink)}.page-item.active .page-link{background:var(--harissa);border-color:var(--harissa)}
 
 /* Héros façon dos de hoodie */
-.hero{background:var(--ink);color:var(--cream);border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:2rem;overflow:hidden;margin-bottom:2rem}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem)}
-.hero .tag{font-weight:900;color:var(--sidi);font-size:2rem}
-.collage{position:relative;min-height:340px}
+.hero{background:radial-gradient(circle at 72% 45%,#2c2623 0%,#161413 70%);color:var(--cream);border:3px solid var(--ink);border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:2rem;overflow:hidden;margin-bottom:2rem;position:relative;box-shadow:6px 6px 0 var(--harissa)}
+.hero-copy{padding:.5rem}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem)}
+.hero .tag{font-weight:900;color:var(--saffron);font-size:2rem}
+.collage{position:relative;min-height:360px}
 .sticker{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5));translate:0 0;rotate:var(--r,0deg);transition:translate .7s cubic-bezier(.3,2.2,.4,1),scale .2s}
 .sticker.pulling{transition:scale .2s;cursor:grabbing;scale:1.08;z-index:5}
 @media(max-width:767px){.hero{grid-template-columns:1fr;padding:1.25rem}}
@@ -102,9 +103,9 @@ h1,h2,h3{font-weight:900;letter-spacing:-.01em}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}[data-hold].holding::before{transition:transform .9s linear!important}}
 
-/* Fond noir pendant le rebond élastique (le tapis défile avec la page) */
+/* Fond noir pendant le rebond élastique (le hoodie défile avec la page) */
 html{background:var(--ink)}
-html.at-bottom{background:#8e1f1b}
+html.at-bottom{background:var(--ink)}
 
 /* Badges et prix de l'offre du jour dans le catalogue et les fiches */
 .card-offer-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--saffron);color:var(--ink);border:2px solid var(--ink);font-weight:900;box-shadow:2px 2px 0 var(--ink)}

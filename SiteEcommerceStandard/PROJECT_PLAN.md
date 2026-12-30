@@ -86,6 +86,7 @@
   - Merged duplicate `body` rule in `wwwroot/css/theme.css`.
   - Fixed guest redirect on `/Account/Login` (only shows `?expired=true` if an expired Identity cookie was present).
   - Aligned `Confirmée` status badge to `bg-success` across `/Admin`, `/Admin/Orders`, and `/Account/Profile`.
+  - **Streetwear Hoodie Sticker Theme:** Generated 8 photorealistic Tunisian die-cut PNG stickers (`harissa-tin`, `zarbiya`, `khomsa`, `sidi-door`, `deglet-nour`, `olive-oil`, `felfel`, `poterie`) matching `louage.png` (thick white border + bold `#161413` ink outline), built seamless tileable `wwwroot/images/theme/hoodie-bg.jpg`, upgraded Hero collage + navbar brand icon, and fixed bidi order on `+216 · لاباس؟`.
 
 ### ✅ Phase 5 — Shopping Cart (**Adem Mahmoudi**)
 - Added `UpdatedAt` property to `Models/CartItem.cs` with EF Core migration `20261225214849_AddCartItemUpdatedAt`.

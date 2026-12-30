@@ -4,19 +4,19 @@
 }
 
 <div class="hero">
-    <div class="align-self-center">
-        <div class="tag">+216 · لاباس؟</div>
+    <div class="align-self-center hero-copy">
+        <div class="tag"><span dir="ltr">+216</span> · <span lang="ar" dir="rtl">لاباس؟</span></div>
         <h1>Bienvenue chez Bled Market</h1>
         <p class="fs-5">Les produits du terroir tunisien, de nos régions à votre table.</p>
         <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg">Découvrir le catalogue</a>
     </div>
     <div class="collage" aria-hidden="true">
         @foreach (var (name, x, y, w, r) in new[] {
-            ("door", 30, 0, 30, -4), ("coin", 62, 2, 24, 8), ("khomsa", 3, 14, 30, -12),
-            ("oil", 55, 26, 28, 6), ("jar", 72, 48, 27, 10), ("dates", 6, 52, 27, -6),
-            ("tin", 36, 40, 30, -3), ("labas", 22, 66, 26, -9), ("pepper", 56, 64, 24, 14) })
+            ("zarbiya", 28, 0, 29, -8), ("sidi-door", 58, -2, 24, 6), ("khomsa", 2, 8, 25, -13),
+            ("olive-oil", 72, 28, 22, 10), ("harissa-tin", 30, 32, 30, -4), ("deglet-nour", 0, 48, 27, -9),
+            ("poterie", 64, 54, 24, 12), ("louage", 20, 66, 36, -6), ("felfel", 52, 74, 24, 15) })
         {
-            <img class="sticker" src="~/images/theme/@(name).svg" alt="" draggable="false" style="left:@x%;top:@y%;width:@w%;--r:@(r)deg" />
+            <img class="sticker" src="~/images/theme/@(name).png" alt="" draggable="false" style="left:@x%;top:@y%;width:@w%;--r:@(r)deg" />
         }
     </div>
 </div>
