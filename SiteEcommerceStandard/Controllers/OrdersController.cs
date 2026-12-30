@@ -45,6 +45,8 @@ namespace SiteEcommerceStandard.Controllers
                 return RedirectToAction("Index", "Cart");
 
             var user = await _userManager.GetUserAsync(User);
+            var offerId = await _context.DailyOfferIdAsync();
+            ViewBag.OfferId = offerId;
 
             var model = new CheckoutViewModel
             {
@@ -53,7 +55,7 @@ namespace SiteEcommerceStandard.Controllers
                 City = user?.City ?? string.Empty,
                 PhoneNumber = user?.PhoneNumber ?? string.Empty,
                 CartItems = cartItems,
-                TotalAmount = cartItems.Sum(c => (c.Product?.Price ?? 0) * c.Quantity)
+                TotalAmount = cartItems.Sum(c => c.Product.PriceToday(offerId) * c.Quantity)
             };
 
             return View(model);
@@ -77,7 +79,10 @@ namespace SiteEcommerceStandard.Controllers
                 return RedirectToAction("Index", "Cart");
 
             model.CartItems = cartItems;
-            model.TotalAmount = cartItems.Sum(c => (c.Product?.Price ?? 0) * c.Quantity);
+            // Calculé avant la mise à jour du stock pour que le produit du jour ne change pas
+            var offerId = await _context.DailyOfferIdAsync();
+            ViewBag.OfferId = offerId;
+            model.TotalAmount = cartItems.Sum(c => c.Product.PriceToday(offerId) * c.Quantity);
 
             if (!ModelState.IsValid)
                 return View(model);
@@ -112,7 +117,7 @@ namespace SiteEcommerceStandard.Controllers
                 {
                     ProductId = item.ProductId,
                     Quantity = item.Quantity,
-                    UnitPrice = item.Product.Price
+                    UnitPrice = item.Product.PriceToday(offerId)
                 });
 
                 // Mise à jour du stock et de la popularité

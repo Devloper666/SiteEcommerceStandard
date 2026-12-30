@@ -71,7 +71,9 @@ namespace SiteEcommerceStandard.Controllers
                 .OrderByDescending(c => c.UpdatedAt)
                 .ToListAsync();
 
-            ViewBag.Total = cartItems.Sum(c => (c.Product?.Price ?? 0m) * c.Quantity);
+            var offerId = await _context.DailyOfferIdAsync();
+            ViewBag.OfferId = offerId;
+            ViewBag.Total = cartItems.Sum(c => c.Product.PriceToday(offerId) * c.Quantity);
             ViewBag.TotalQuantity = cartItems.Sum(c => c.Quantity);
 
             return View(cartItems);

@@ -31,7 +31,7 @@
         </div>
 
         <form asp-action="DeleteCategory" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
-            <button type="submit" class="btn btn-danger" disabled="@Model.Products.Any()">
+            <button type="submit" class="btn btn-danger" data-hold disabled="@Model.Products.Any()">
                 <i class="bi bi-trash me-1"></i>Supprimer définitivement
             </button>
             <a asp-action="Categories" class="btn btn-outline-secondary">Annuler</a>

@@ -3,10 +3,22 @@
     ViewData["Title"] = "Accueil";
 }
 
-<div class="p-5 mb-4 rounded-3 text-center text-white" style="background-color: var(--bm-primary);">
-    <h1 class="display-5 fw-bold">Bienvenue chez Bled Market</h1>
-    <p class="fs-5">Les produits du terroir tunisien, de nos régions à votre table.</p>
-    <a asp-controller="Products" asp-action="Index" class="btn btn-light btn-lg">Découvrir le catalogue</a>
+<div class="hero">
+    <div class="align-self-center">
+        <div class="tag">+216 · لاباس؟</div>
+        <h1>Bienvenue chez Bled Market</h1>
+        <p class="fs-5">Les produits du terroir tunisien, de nos régions à votre table.</p>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg">Découvrir le catalogue</a>
+    </div>
+    <div class="collage" aria-hidden="true">
+        @foreach (var (name, x, y, w, r) in new[] {
+            ("door", 30, 0, 30, -4), ("coin", 62, 2, 24, 8), ("khomsa", 3, 14, 30, -12),
+            ("oil", 55, 26, 28, 6), ("jar", 72, 48, 27, 10), ("dates", 6, 52, 27, -6),
+            ("tin", 36, 40, 30, -3), ("labas", 22, 66, 26, -9), ("pepper", 56, 64, 24, 14) })
+        {
+            <img class="sticker" src="~/images/theme/@(name).svg" alt="" draggable="false" style="left:@x%;top:@y%;width:@w%;--r:@(r)deg" />
+        }
+    </div>
 </div>
 
 <h2 class="mb-3">Produits vedettes</h2>

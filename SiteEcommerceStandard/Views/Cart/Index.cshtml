@@ -18,9 +18,8 @@
         @if (Model.Any())
         {
             <form asp-controller="Cart" asp-action="Clear" method="post" class="mt-2 mt-sm-0">
-                <button type="submit" class="btn btn-outline-danger btn-sm"
-                        onclick="return confirm('Voulez-vous vraiment vider votre panier ?');">
-                    <i class="bi bi-trash3 me-1"></i>Vider le panier
+                <button type="submit" class="btn btn-outline-danger btn-sm" data-hold>
+                    <i class="bi bi-trash3 me-1"></i>Maintenir pour vider
                 </button>
             </form>
         }
@@ -82,7 +81,7 @@
                         @foreach (var item in Model)
                         {
                             var product = item.Product;
-                            var unitPrice = product?.Price ?? 0m;
+                            var unitPrice = SiteEcommerceStandard.Data.DailyOfferQueries.PriceToday(product, (int?)ViewBag.OfferId);
                             var subtotal = unitPrice * item.Quantity;
                             var stock = product?.Stock ?? 0;
 
@@ -117,6 +116,10 @@
                                 </td>
                                 <td class="text-end text-nowrap">
                                     @unitPrice.ToString("0.00") TND
+                                    @if (product != null && unitPrice < product.Price)
+                                    {
+                                        <div class="small"><del class="text-muted">@product.Price.ToString("0.00")</del> <span class="badge bg-danger">Offre du jour</span></div>
+                                    }
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex align-items-center gap-2">
@@ -147,7 +150,7 @@
                                 <td class="text-center">
                                     <form asp-controller="Cart" asp-action="Remove" method="post" class="d-inline">
                                         <input type="hidden" name="id" value="@item.Id" />
-                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Supprimer l'article">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" data-hold>
                                             <i class="bi bi-trash"></i> Supprimer
                                         </button>
                                     </form>

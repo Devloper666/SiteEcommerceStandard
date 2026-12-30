@@ -1,0 +1,148 @@
+/* Thème "Tapis & Harissa" — supprimer ce fichier et theme.js pour revenir à l'ancien design */
+:root{--ink:#161413;--cream:#fbf5e9;--harissa:#c92a20;--harissa-dark:#97190f;--sidi:#1673c2;--saffron:#f6c915;--olive:#3d7a35;
+      --bm-primary:var(--harissa);--bm-primary-dark:var(--harissa-dark);--spring:cubic-bezier(.34,1.56,.64,1)}
+body{background:#8e1f1b url(../images/theme/carpet.svg) fixed;background-size:420px;color:var(--ink);margin:0;min-height:100vh;display:flex;flex-direction:column}
+body>.container{flex:1}
+main{background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:1.5rem!important;box-shadow:8px 8px 0 rgba(22,20,19,.55);margin-bottom:1.5rem}
+h1,h2,h3{font-weight:900;letter-spacing:-.01em}
+.text-success{color:var(--olive)!important}
+
+/* Barre de navigation */
+.navbar{background:var(--ink)!important;border-bottom:4px solid var(--saffron)!important;position:relative;z-index:30}
+.navbar .navbar-brand{color:var(--cream)!important;display:flex;align-items:center;gap:.4rem}
+.navbar-brand img{width:30px;height:34px}
+.navbar .nav-link,.navbar .nav-link.text-dark{color:var(--cream)!important;position:relative;z-index:1}
+.navbar-toggler{background:var(--cream)}
+.footer{position:static!important;background:var(--ink);color:var(--cream)!important;border-top:4px solid var(--saffron)!important;line-height:1.5!important;padding:1rem 0;white-space:normal!important}
+
+/* Cartes, boutons, champs */
+.card{border:2px solid var(--ink)!important;border-radius:16px;box-shadow:4px 4px 0 var(--ink)!important}
+.btn{border-radius:999px;font-weight:700}
+.btn-primary,.btn-success{background:var(--harissa)!important;border-color:var(--harissa)!important;color:#fff!important}
+.btn-primary:hover,.btn-success:hover{background:var(--harissa-dark)!important}
+.form-control,.form-select{border:2px solid var(--ink)}
+.page-link{color:var(--ink)}.page-item.active .page-link{background:var(--harissa);border-color:var(--harissa)}
+
+/* Héros façon dos de hoodie */
+.hero{background:var(--ink);color:var(--cream);border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:2rem;overflow:hidden;margin-bottom:2rem}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem)}
+.hero .tag{font-weight:900;color:var(--sidi);font-size:2rem}
+.collage{position:relative;min-height:340px}
+.sticker{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5));translate:0 0;rotate:var(--r,0deg);transition:translate .7s cubic-bezier(.3,2.2,.4,1),scale .2s}
+.sticker.pulling{transition:scale .2s;cursor:grabbing;scale:1.08;z-index:5}
+@media(max-width:767px){.hero{grid-template-columns:1fr;padding:1.25rem}}
+
+/* 1. Toggle squash */
+.form-switch .form-check-input{width:3.1em;height:1.7em;appearance:none;background:#cfc6b4;border:2px solid var(--ink);border-radius:999px;position:relative;cursor:pointer;transition:background .25s}
+.form-switch .form-check-input::after{content:"";position:absolute;top:2px;left:2px;width:1.1em;height:1.1em;border-radius:999px;background:#fff;border:2px solid var(--ink);box-sizing:border-box;transition:left .28s var(--spring),width .18s}
+.form-switch .form-check-input:checked{background:var(--olive)}
+.form-switch .form-check-input:checked::after{left:calc(100% - 1.1em - 2px)}
+.form-switch .form-check-input:active::after{width:1.6em}
+.form-switch .form-check-input:checked:active::after{left:calc(100% - 1.6em - 2px)}
+
+/* 2. Maintenir pour supprimer */
+[data-hold]{position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none}
+[data-hold]::before{content:"";position:absolute;inset:0;background:var(--harissa-dark);transform:scaleX(0);transform-origin:left;transition:transform .2s;z-index:-1}
+[data-hold].holding{color:#fff!important;scale:.97}
+[data-hold].holding::before{transform:scaleX(1);transition:transform .9s linear}
+
+/* 3. Onglets glissants */
+.glide{position:relative}
+.glide-pill{position:absolute;left:0;top:0;border-radius:999px;background:var(--harissa);transition:transform .35s var(--spring),width .35s var(--spring),height .2s,opacity .2s;pointer-events:none;opacity:0}
+.sort-tabs{display:flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:999px;padding:3px;background:#fff}
+.sort-tabs label{flex:1;text-align:center;padding:.3rem .6rem;cursor:pointer;position:relative;z-index:1;font-weight:700;white-space:nowrap;border-radius:999px;transition:color .2s}
+.sort-tabs input{position:absolute;opacity:0;pointer-events:none}
+.sort-tabs input:focus-visible+label{outline:3px solid var(--sidi)}
+.sort-tabs input:checked+label{color:#fff;background:var(--harissa)}
+.sort-tabs.ready input+label{background:transparent;color:var(--ink)}
+.sort-tabs.ready input+label.under-pill{color:#fff}
+
+/* 4. Menu depuis le bouton */
+.pop{position:relative}
+.pop>summary{list-style:none;cursor:pointer;background:var(--cream);color:var(--ink);border-radius:999px;padding:.35rem .9rem;font-weight:700}
+.pop>summary::-webkit-details-marker{display:none}
+.pop-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--cream);border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:.4rem;z-index:40;transform-origin:top right}
+.pop[open] .pop-menu{animation:grow .32s var(--spring)}
+.pop.closing .pop-menu{animation:grow .18s ease-in reverse forwards}
+.pop-menu a,.pop-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:.5rem .8rem;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.pop-menu a:hover,.pop-menu button:hover{background:var(--saffron)}
+@keyframes grow{from{transform:scale(.3,.1);opacity:0;border-radius:999px}}
+@media(max-width:575px){.pop-menu{position:static;margin-top:8px}}
+
+/* 5. Squelette puis contenu */
+.product-card img{transition:opacity .45s}
+.skeleton .sk,.skeleton img{position:relative}
+.skeleton img{opacity:0}
+.skeleton .card-title,.skeleton .card-body p,.skeleton .badge{color:transparent!important;background:#e9e0cc;border-radius:8px;animation:shimmer 1s ease-in-out infinite alternate}
+.skeleton .badge i{visibility:hidden}
+.skeleton .card-img-top-wrap{background:#e9e0cc;animation:shimmer 1s ease-in-out infinite alternate}
+.card-img-top-wrap{height:200px}.card-img-top-wrap img{width:100%}
+.card-body .card-title,.card-body p{transition:color .4s,background-color .4s}
+@keyframes shimmer{to{filter:brightness(1.1)}}
+
+/* 6. Bouton vers progression */
+[data-progress]{position:relative;overflow:hidden;isolation:isolate}
+[data-progress]::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--olive);z-index:-1}
+[data-progress].busy::after{width:100%;transition:width .8s cubic-bezier(.3,.7,.4,1)}
+[data-progress].done{background:var(--olive)!important;border-color:var(--olive)!important}
+
+/* 7. Recherche qui se déroule */
+.unroll{display:flex;align-items:center;background:var(--cream);border-radius:999px;margin:.25rem .5rem}
+.unroll input{width:0;border:0;background:transparent;padding:0;outline:0;transition:width .4s var(--spring),padding .3s}
+.unroll.open input{width:200px;padding:0 .2rem 0 .9rem}
+.unroll button{border:0;background:var(--saffron);border-radius:999px;width:34px;height:34px;flex:none}
+
+/* 8. Inclinaison au glisser */
+.tilt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--spring),box-shadow .2s;transform-style:preserve-3d}
+.product-card.tilt:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.tilt.tilting{transition:none}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}[data-hold].holding::before{transition:transform .9s linear!important}}
+
+/* Fond noir pendant le rebond élastique (le tapis défile avec la page) */
+html{background:var(--ink)}
+html.at-bottom{background:#8e1f1b}
+body{background:#8e1f1b url(../images/theme/carpet.svg);background-size:420px}
+
+/* Pied de page sans bande */
+.footer{background:none;border:0!important;color:#fff!important;text-align:center;font-weight:700;text-shadow:0 0 4px #000,0 0 8px #000,0 1px 2px #000}
+
+/* Retour de saisie du mot de passe */
+.pw-feedback{margin-top:.5rem;font-size:.85rem}
+.pw-meter{height:8px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.pw-meter i{display:block;height:100%;width:0;transition:width .35s var(--spring),background-color .2s}
+.pw-rules{list-style:none;padding:0;margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem}
+.pw-rules li{border:1px solid #bbb;border-radius:999px;padding:.05rem .55rem;color:#666;transition:background-color .2s,color .2s}
+.pw-rules li.ok{background:var(--olive);border-color:var(--olive);color:#fff;animation:pop .3s var(--spring)}
+.pw-note{margin-top:.35rem;font-weight:700}
+.pw-note.ok{color:var(--olive)}.pw-note.bad{color:var(--harissa)}
+@keyframes pop{50%{transform:scale(1.15)}}
+
+/* Offre du jour : le louage */
+.offer{position:fixed;right:0;bottom:16px;z-index:40;display:flex;align-items:flex-end;pointer-events:none}
+.offer>*{pointer-events:auto}
+.offer-tab{writing-mode:vertical-rl;background:var(--saffron);border:3px solid var(--ink);border-right:0;border-radius:14px 0 0 14px;padding:1rem .45rem;font-weight:900}
+.offer-card{position:relative;width:290px;max-height:calc(100vh - 100px);overflow:hidden auto;margin-right:12px;padding:.9rem;background:var(--cream) radial-gradient(rgba(201,42,32,.18) 1.5px,transparent 1.6px);background-size:11px 11px;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);display:none}
+.offer.open .offer-tab{display:none}
+.offer.open .offer-card{display:block;animation:offer-in .5s var(--spring)}
+.offer-close{position:absolute;right:.5rem;top:.5rem;border:2px solid var(--ink);background:#fff;border-radius:999px;width:30px;height:30px;font-weight:900}
+.offer-title{display:inline-block;background:var(--harissa);color:#fff;font-weight:900;text-transform:uppercase;border:2px solid var(--ink);border-radius:8px;padding:.1rem .6rem;rotate:-3deg}
+.offer-scene{position:relative;height:215px;margin-top:.4rem}
+.offer-bubble{position:absolute;left:0;top:4px;z-index:3;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:.3rem .6rem;font-weight:900;font-size:.9rem;line-height:1.2;max-width:130px;animation:shout 2.4s ease-in-out infinite}
+.offer-bubble span{display:block;font-size:1.05rem}
+.offer-bubble::after{content:"";position:absolute;left:44px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);rotate:45deg}
+.offer-product{position:absolute;right:2px;top:0;width:118px;rotate:6deg;z-index:3}
+.offer-product img{width:118px;height:118px;object-fit:cover;border:4px solid #fff;outline:3px solid var(--ink);border-radius:14px}
+.offer-burst{position:absolute;right:-6px;bottom:-22px;width:58px;height:58px;display:grid;place-items:center;background:var(--saffron);color:var(--ink);font-weight:900;border:3px solid var(--ink);border-radius:50%;rotate:-14deg}
+.offer-louage{position:absolute;left:-6px;bottom:4px;width:215px;z-index:2;animation:idle .45s ease-in-out infinite alternate}
+.offer.open .offer-louage{animation:drive .9s cubic-bezier(.2,1.3,.4,1),idle .45s .9s ease-in-out infinite alternate}
+.offer-road{position:absolute;left:-.9rem;right:-.9rem;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 22px,transparent 22px 34px);animation:road .6s linear infinite}
+.offer-name{font-weight:900;margin-top:.5rem;line-height:1.2}
+.offer-price del{color:#777}.offer-price strong{font-size:1.35rem;color:var(--harissa)}
+.offer-leaving{font-weight:700;margin:.2rem 0 .5rem}
+.offer-clock{background:var(--ink);color:var(--saffron);border-radius:8px;padding:.1rem .45rem;font-variant-numeric:tabular-nums}
+@keyframes offer-in{from{transform:translateX(110%)}}
+@keyframes drive{from{transform:translateX(-130%)}}
+@keyframes idle{to{translate:0 -2px}}
+@keyframes road{to{background-position:-34px 0}}
+@keyframes shout{0%,70%,100%{scale:1}78%{scale:1.14;rotate:-4deg}86%{scale:1.05;rotate:3deg}}

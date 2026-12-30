@@ -12,6 +12,7 @@
         ["minPrice"] = Model.MinPrice?.ToString(CultureInfo.InvariantCulture),
         ["maxPrice"] = Model.MaxPrice?.ToString(CultureInfo.InvariantCulture),
         ["sortOrder"] = Model.SortOrder,
+        ["inStock"] = Model.InStock ? "true" : null,
         ["page"] = page.ToString()
     }
     .Where(p => !string.IsNullOrEmpty(p.Value))
@@ -54,16 +55,24 @@
             <label for="maxPrice" class="form-label">Prix max</label>
             <input type="number" step="0.01" min="0" id="maxPrice" name="maxPrice" value="@Model.MaxPrice?.ToString(CultureInfo.InvariantCulture)" class="form-control" />
         </div>
-        <div class="col-md-4">
-            <label for="sortOrder" class="form-label">Tri</label>
-            <select id="sortOrder" name="sortOrder" class="form-select">
-                <option value="popularity" selected="@(Model.SortOrder == "popularity")">Popularité</option>
-                <option value="price_asc" selected="@(Model.SortOrder == "price_asc")">Prix croissant</option>
-                <option value="price_desc" selected="@(Model.SortOrder == "price_desc")">Prix décroissant</option>
-            </select>
+        <div class="col-md-5">
+            <span class="form-label d-block">Tri</span>
+            <div class="sort-tabs glide">
+                @foreach (var (value, text) in new[] { ("popularity", "Populaires"), ("price_asc", "Prix ↑"), ("price_desc", "Prix ↓") })
+                {
+                    <input type="radio" name="sortOrder" id="sort-@value" value="@value" checked="@(Model.SortOrder == value)" />
+                    <label for="sort-@value">@text</label>
+                }
+            </div>
         </div>
-        <div class="col-md-4 d-flex align-items-end gap-2">
-            <button type="submit" class="btn btn-primary flex-fill"><i class="bi bi-funnel"></i> Filtrer</button>
+        <div class="col-md-3 d-flex align-items-end">
+            <div class="form-check form-switch d-flex align-items-center gap-2 ps-0 mb-1">
+                <input class="form-check-input ms-0 mt-0" type="checkbox" role="switch" id="inStock" name="inStock" value="true" checked="@Model.InStock" />
+                <label class="form-check-label" for="inStock">En stock seulement</label>
+            </div>
+        </div>
+        <div class="col-12 d-flex justify-content-end gap-2">
+            <button type="submit" class="btn btn-primary px-5"><i class="bi bi-funnel"></i> Filtrer</button>
             <a asp-action="Index" class="btn btn-outline-secondary">Réinitialiser</a>
         </div>
     </div>
