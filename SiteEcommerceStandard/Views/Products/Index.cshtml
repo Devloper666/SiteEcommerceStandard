@@ -1,0 +1,108 @@
+@using System.Globalization
+@model SiteEcommerceStandard.ViewModels.CatalogViewModel
+@{
+    ViewData["Title"] = "Catalogue";
+
+    // Conserve les filtres actifs dans les liens de pagination
+    Dictionary<string, string> PageRoute(int page) => new Dictionary<string, string?>
+    {
+        ["search"] = Model.Search,
+        ["categoryId"] = Model.CategoryId?.ToString(),
+        ["region"] = Model.Region,
+        ["minPrice"] = Model.MinPrice?.ToString(CultureInfo.InvariantCulture),
+        ["maxPrice"] = Model.MaxPrice?.ToString(CultureInfo.InvariantCulture),
+        ["sortOrder"] = Model.SortOrder,
+        ["page"] = page.ToString()
+    }
+    .Where(p => !string.IsNullOrEmpty(p.Value))
+    .ToDictionary(p => p.Key, p => p.Value!);
+}
+
+<h2 class="mb-3">Catalogue</h2>
+
+<form asp-action="Index" method="get" class="card shadow-sm border-0 p-3 mb-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label for="search" class="form-label">Recherche</label>
+            <input type="text" id="search" name="search" value="@Model.Search" class="form-control" placeholder="Nom ou description" />
+        </div>
+        <div class="col-md-4">
+            <label for="categoryId" class="form-label">Catégorie</label>
+            <select id="categoryId" name="categoryId" class="form-select">
+                <option value="">Toutes</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="region" class="form-label">Région</label>
+            <select id="region" name="region" class="form-select">
+                <option value="">Toutes</option>
+                @foreach (var region in Model.Regions)
+                {
+                    <option value="@region" selected="@(Model.Region == region)">@region</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="minPrice" class="form-label">Prix min</label>
+            <input type="number" step="0.01" min="0" id="minPrice" name="minPrice" value="@Model.MinPrice?.ToString(CultureInfo.InvariantCulture)" class="form-control" />
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="maxPrice" class="form-label">Prix max</label>
+            <input type="number" step="0.01" min="0" id="maxPrice" name="maxPrice" value="@Model.MaxPrice?.ToString(CultureInfo.InvariantCulture)" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label for="sortOrder" class="form-label">Tri</label>
+            <select id="sortOrder" name="sortOrder" class="form-select">
+                <option value="popularity" selected="@(Model.SortOrder == "popularity")">Popularité</option>
+                <option value="price_asc" selected="@(Model.SortOrder == "price_asc")">Prix croissant</option>
+                <option value="price_desc" selected="@(Model.SortOrder == "price_desc")">Prix décroissant</option>
+            </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primary flex-fill"><i class="bi bi-funnel"></i> Filtrer</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Réinitialiser</a>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted">@Model.TotalItems produit(s)</p>
+
+@if (!Model.Products.Any())
+{
+    <div class="alert alert-info">Aucun produit ne correspond à votre recherche.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col">
+                <partial name="_ProductCard" model="product" />
+            </div>
+        }
+    </div>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-4" aria-label="Pagination">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-all-route-data="PageRoute(Model.Page - 1)">Précédent</a>
+            </li>
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-all-route-data="PageRoute(i)">@i</a>
+                </li>
+            }
+            <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-all-route-data="PageRoute(Model.Page + 1)">Suivant</a>
+            </li>
+        </ul>
+    </nav>
+}
