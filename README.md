@@ -11,7 +11,8 @@ Projet académique — **ISIMG Gabès · LSIM3 (2026–2027)**.
 |---|---|
 | **Fadi Mrabti** | Initialisation, Modèles EF Core & SQL Server, Seed Data, Commandes transactionnelles (`BM-2026-XXXXXX`) |
 | **Adem Mahmoudi** | Layout Bootstrap 5, Thème visuel, Panier persistant 3 jours (DB), Bonus Administration (CRUD & statuts) |
-| **Mohamed Aziz Khaldi** | ASP.NET Core Identity (Auth, Profil `+216`, Historique), Catalogue, Filtres, Pagination, Détails & Offre du jour |
+| **Mohamed Aziz Khaldi** | ASP.NET Core Identity (Auth, Profil `+216`, Historique), Double durée de session & Sécurité |
+| **Islem Mabrouk** | Page d'accueil, Catalogue produits, Filtres, Pagination, Fiche produit & Offre du jour |
 
 ---
 

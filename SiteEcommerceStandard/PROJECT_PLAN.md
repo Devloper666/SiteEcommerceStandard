@@ -20,7 +20,8 @@
 |---|---|
 | **Fadi Mrabti** | Project setup, SQL Server & EF Core Models/DbContext/Seed Data, Checkout & Order module (`BM-2026-XXXXXX`) |
 | **Adem Mahmoudi** | Bootstrap 5 Layout & Theme, Shopping Cart (3-day DB persistence), Admin Bonus (CRUD Products/Categories) |
-| **Mohamed Aziz Khaldi** | ASP.NET Core Identity (Register, Login, Logout), User Profile & Order History, Home & Product Catalog, Pagination, Filters (Category, Price, Popularity, Region), Product Details |
+| **Mohamed Aziz Khaldi** | ASP.NET Core Identity (Register, Login, Logout), User Profile & Order History, Double Session & Security |
+| **Islem Mabrouk** | Home & Product Catalog, Pagination, Filters (Category, Price, Popularity, Region), Product Details & Daily Offer |
 
 ---
 
