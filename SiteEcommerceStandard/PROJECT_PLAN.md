@@ -57,25 +57,27 @@
 - Styled `wwwroot/css/site.css` with Bled Market palette (`--bm-primary: #2d6a4f`, `--bm-accent: #d4a373`, `--bm-bg-light: #faf9f6`) and `.product-card` hover effects.
 - Added all 6 product `.jpg` images into `wwwroot/images/`.
 
-### 🔄 Phase 3 — Authentication & Profile (**Mohamed Aziz Khaldi**)
-- Created `ViewModels`: `RegisterViewModel`, `LoginViewModel`, `ProfileViewModel`.
-- Created `AccountController` (`Register`, `Login`, `Logout`, `Profile` GET/POST).
-- Created `Views/Account/Register.cshtml`, `Login.cshtml`, `Profile.cshtml`.
+### ✅ Phase 3 — Authentication & Profile (**Mohamed Aziz Khaldi**)
+- Created `ViewModels`: `RegisterViewModel`, `LoginViewModel`, `ProfileViewModel`, `ChangePasswordViewModel`.
+- Created `AccountController` (`Register`, `Login`, `Logout`, `Profile` GET/POST, `ChangePassword` GET/POST, `OrderDetails`).
+- Created `Views/Account/Register.cshtml`, `Login.cshtml`, `Profile.cshtml`, `ChangePassword.cshtml`, `OrderDetails.cshtml`.
 - **Custom Enhancements:**
-  - **Password Eye Toggle:** `togglePassword()` in `wwwroot/js/site.js` on `Login.cshtml` and `Register.cshtml`.
+  - **Password Eye Toggle:** `togglePassword()` in `wwwroot/js/site.js` on `Login.cshtml`, `Register.cshtml`, and `ChangePassword.cshtml`.
   - **Phone Country Code & Length Limit:** `CountryCode` dropdown (`+216`, `+33`, `+213`, `+212`, `+218`, `+1`) + `PhoneNumber` validated for 8–12 digits (`^\d{8,12}$`) in `ProfileViewModel`, `AccountController`, and `Profile.cshtml`.
   - **Login Inactivity Timeout (20 min):** Configured in `Program.cs` via `ConfigureApplicationCookie` (`ExpireTimeSpan = TimeSpan.FromMinutes(20)`, `SlidingExpiration = true`, redirects to `/Account/Login?expired=true` with warning banner).
-  - **Order Details (`OrderDetails`):** Added `AccountController.OrderDetails(int id)` + `Views/Account/OrderDetails.cshtml` linked from the Profile order history table.
+  - **Order Details (`OrderDetails`):** Added `AccountController.OrderDetails(int id)` + `Views/Account/OrderDetails.cshtml` linked from the Profile order history table (with OrderDate column fix).
 
 ---
 
 ## 5. Remaining Phases & Requirements
 
-### ⏳ Phase 4 — Product Catalog, Filters, Pagination & Details (**Islem Mabrouk**)
-- `ProductsController`:
-  - `Index`: List products with **Pagination** (e.g., 6 items/page), **Search** by keyword, **Filters** by `CategoryId`, `Region`, `minPrice` / `maxPrice`, and **Sort** by `Popularity` or `Price`.
+### ✅ Phase 4 — Product Catalog, Filters, Pagination & Details (**Merged via PR #3/#4 — Mohamed Aziz Khaldi**)
+- Created `ViewModels/CatalogViewModel.cs` and `Controllers/ProductsController.cs`:
+  - `Index`: List products with **Pagination** (6 items/page), **Search** by keyword, **Filters** by `CategoryId`, `Region`, `minPrice` / `maxPrice`, and **Sort** by `Popularity` or `Price`.
   - `Details(int id)`: Full product details (image, description, region, price in TND, stock availability, "Ajouter au panier" button).
-- `HomeController` / `Views/Home/Index.cshtml`: Welcome banner + featured/popular Bled Market products.
+- Created `Views/Shared/_ProductCard.cshtml`, `Views/Products/Index.cshtml`, `Views/Products/Details.cshtml`.
+- Updated `Controllers/HomeController.cs` and `Views/Home/Index.cshtml` with Bled Market banner + top 3 featured products.
+- *Pending team review:* PR #5 (Theme *Tapis & Harissa* + *Offre du jour / Louage* -20% + password strength meter).
 
 ### ✅ Phase 5 — Shopping Cart (**Adem Mahmoudi**)
 - Added `UpdatedAt` property to `Models/CartItem.cs` with EF Core migration `20261225214849_AddCartItemUpdatedAt`.
