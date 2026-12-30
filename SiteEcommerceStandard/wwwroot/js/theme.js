@@ -35,8 +35,9 @@
     const pill = box.appendChild(Object.assign(document.createElement(box.tagName === 'UL' ? 'li' : 'span'), { className: 'glide-pill' }));
     pill.setAttribute('aria-hidden', 'true');
     const items = all('a.nav-link, label', box);
+    const activeSeg = (location.pathname.split('/')[1] || '').toLowerCase();
     const current = () => box.querySelector('input:checked + label') ||
-      items.find(a => a.pathname && a.pathname.split('/')[1] === location.pathname.split('/')[1]);
+      items.find(a => a.pathname && (a.pathname.split('/')[1] || '').toLowerCase() === activeSeg);
     const move = el => {
       items.forEach(i => i.classList.toggle('under-pill', i === el));
       pill.style.opacity = el ? 1 : 0; if (!el) return;
@@ -48,7 +49,12 @@
     box.addEventListener('pointerleave', () => move(current()));
     box.addEventListener('change', () => move(current()));
     addEventListener('resize', () => move(current()));
-    move(current()); box.classList.add('ready');
+    // Placement initial sans transition pour éviter le glissement depuis Accueil au chargement
+    pill.style.transition = 'none';
+    move(current());
+    void pill.offsetWidth;
+    pill.style.transition = '';
+    box.classList.add('ready');
   });
 
   // 4. Menu depuis le bouton : fermeture animée

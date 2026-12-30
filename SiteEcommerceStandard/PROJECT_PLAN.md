@@ -124,6 +124,7 @@
   - Consistent order status badges (`Confirmée`/`Livrée` -> `bg-success`, `Expédiée` -> `bg-info text-dark`, `En préparation` -> `bg-warning text-dark`, `Annulée` -> `bg-danger`) across `Admin/Index`, `Admin/Orders`, `Admin/OrderDetails`, `Account/Profile`, and `Account/OrderDetails`.
   - Mobile `390x844` filter buttons (`flex-wrap`, `text-nowrap`), matching `<label for="...">` attributes on `Login`/`Register`, `aria-label`/`title` on all password eye toggle buttons, `_ValidationScriptsPartial` + phone validation hints on `Profile`, and `ImageUrl` validation spans on `CreateProduct`/`EditProduct`.
 
-### ⏳ Phase 8 — Final Testing & Deliverables (**All Team**)
-- End-to-end testing in Google Chrome + SQL Server verification in SSMS 22.
-- Deliverables: Class Diagram, Database Schema, Source Code, PowerPoint / Video presentation.
+### ✅ Phase 8 — Final Testing, Security & Deliverables (**All Team**)
+- End-to-end verification (`http://localhost:5287`) + SQL Server verification (`BledMarketDb` on `localhost`): `0` build warnings/errors, `0` NuGet vulnerabilities (`11.0.1`), all routes/images/RBAC/404/403/E2E checkout checks passed.
+- Deliverables prepared locally (ignored in Git): Architecture diagram, Database schema (`BledMarketDb` ERD), PowerPoint presentation, speaker guide, and `README.md` at repo root.
+- Commit `22b13fb` pushed to `origin/master`.
